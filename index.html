@@ -353,54 +353,7 @@
       color: #6b21a8;
     }
 
-    /* 1. Battery Check-In */
-    .battery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 10px;
-    }
-
-    .battery-btn {
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 13px 14px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid rgba(216, 180, 254, 0.6);
-      border-radius: var(--radius-md);
-      color: var(--text-main);
-    }
-
-    .battery-btn.active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.16));
-      border-color: #9333ea;
-      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.18);
-    }
-
-    .battery-level {
-      font-weight: 800;
-      font-size: 0.93rem;
-    }
-
-    .battery-desc {
-      font-size: 0.79rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .battery-advice {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #6d28d9;
-      background: rgba(255, 255, 255, 0.82);
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px dashed rgba(168, 85, 247, 0.45);
-    }
-
-    /* 2. Brain Dump */
+    /* 1. Brain Dump */
     .dump-input-row {
       display: flex;
       gap: 8px;
@@ -452,6 +405,48 @@
       border-radius: 8px;
     }
 
+    /* Universal Drag & Drop Reordering Styles */
+    .drag-handle {
+      cursor: grab;
+      color: #8b5cf6;
+      font-weight: 900;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 4px 5px;
+      border-radius: 6px;
+      user-select: none;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, background 0.15s ease;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .drag-handle:hover {
+      opacity: 1;
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    [data-reorder-item] {
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    [data-reorder-item].is-dragging {
+      opacity: 0.45;
+      transform: scale(0.99);
+    }
+
+    [data-reorder-item].drag-over-top {
+      box-shadow: 0 -3px 0 0 #a855f7;
+    }
+
+    [data-reorder-item].drag-over-bottom {
+      box-shadow: 0 3px 0 0 #a855f7;
+    }
+
     /* Two-column balanced row */
     .two-col {
       display: grid;
@@ -460,13 +455,12 @@
       align-items: start;
     }
 
-    /* 3. Rule of One */
+    /* 2. Rule of One */
     .north-star-box {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(236, 72, 153, 0.12), rgba(6, 182, 212, 0.12));
       border: 2px solid rgba(168, 85, 247, 0.5);
       border-radius: var(--radius-md);
       padding: 16px;
-      margin-bottom: 14px;
       text-align: center;
     }
 
@@ -517,34 +511,7 @@
       font-size: 0.86rem;
     }
 
-    .timer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.88);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(216, 180, 254, 0.6);
-    }
-
-    .timer-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .timer-display {
-      font-size: 1.25rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: #6d28d9;
-      min-width: 64px;
-      text-align: center;
-    }
-
-    /* 4. 5-Min Wins */
+    /* 3. 5-Min Wins */
     .quick-win-item {
       display: flex;
       flex-wrap: wrap;
@@ -623,7 +590,7 @@
       opacity: 0.85;
     }
 
-    /* 6. Self Care Chips */
+    /* 6. Bonus Points (Basic Needs) */
     .care-grid {
       display: flex;
       flex-wrap: wrap;
@@ -665,7 +632,7 @@
       resize: vertical;
     }
 
-    /* 8. Later, Not Never (Parked Items with Reorder) */
+    /* 4. Parked Ideas (Save for Later) */
     .rank-badge {
       display: inline-flex;
       align-items: center;
@@ -680,7 +647,7 @@
       flex-shrink: 0;
     }
 
-    /* 9. Today's Wins */
+    /* 8. Today's Wins */
     .wins-list {
       list-style: none;
       display: flex;
@@ -712,7 +679,7 @@
     .win-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .win-time {
@@ -720,9 +687,10 @@
       color: #047857;
       font-weight: 500;
       white-space: nowrap;
+      margin-right: 2px;
     }
 
-    /* BONUS: Small-Win Prize Wheel */
+    /* EXTRA BONUS: Small-Win Prize Wheel */
     .wheel-controls {
       display: flex;
       flex-wrap: wrap;
@@ -949,44 +917,13 @@
       </div>
     </header>
 
-    <!-- 1. MENTAL BATTERY CHECK-IN -->
+    <!-- 1. BRAIN DUMP -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🔋 1. Mental Battery Check-In</h2>
+        <h2 class="card-title">🧠 1. Brain Dump (Empty Your Mind)</h2>
       </div>
       <div class="helper-guide">
-        <strong>What to do here:</strong> Tap how your brain feels right now. Matching your task size to your actual fuel stops procrastination before it starts.
-      </div>
-      <div class="battery-grid" id="batteryGrid">
-        <button type="button" class="battery-btn" data-level="fumes">
-          <span class="battery-level">🪫 Running on Fumes (0–25%)</span>
-          <span class="battery-desc">Foggy, drained, or overstimulated. Micro-steps, water, and rest only.</span>
-        </button>
-        <button type="button" class="battery-btn" data-level="low">
-          <span class="battery-level">🔋 Low-to-Moderate (26–50%)</span>
-          <span class="battery-desc">Moving slow. Stick to 5-min quick wins or one tiny step.</span>
-        </button>
-        <button type="button" class="battery-btn" data-level="steady">
-          <span class="battery-level">🔋 Steady Energy (51–75%)</span>
-          <span class="battery-desc">Functional &amp; grounded. One main focus + a couple quick wins.</span>
-        </button>
-        <button type="button" class="battery-btn" data-level="hyperfocus">
-          <span class="battery-level">⚡ Spark / Hyperfocus (76–100%)</span>
-          <span class="battery-desc">High momentum! Ride the wave—just remember water &amp; breaks.</span>
-        </button>
-      </div>
-      <div class="battery-advice" id="batteryAdvice">
-        Pick your current energy level above for a gentle pacing nudge.
-      </div>
-    </section>
-
-    <!-- 2. BRAIN DUMP -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🧠 2. Brain Dump ("Mental Tab Close")</h2>
-      </div>
-      <div class="helper-guide">
-        <strong>What to do here:</strong> Type every floating thought, chore, or worry out of your head without organizing yet—then sort each item into <em>Focus</em>, <em>5-Min Win</em>, or <em>Park</em>.
+        <strong>What to do here:</strong> Type every floating thought, chore, or worry out of your head without organizing yet—drag or use <strong>↑ / ↓</strong> to reorder, then sort each item into <em>Focus</em>, <em>5-Min Win</em>, or <em>Park</em>.
       </div>
       <form class="dump-input-row" id="dumpForm">
         <input type="text" id="dumpInput" placeholder="Get it out of your head (e.g., reply to email, drink water, find keys)..." autocomplete="off" />
@@ -995,10 +932,10 @@
       <ul class="task-list" id="dumpList"></ul>
     </section>
 
-    <!-- 3. THE RULE OF ONE (NORTH STAR) -->
+    <!-- 2. THE RULE OF ONE (TOP PRIORITY FOR TODAY) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🎯 3. The Rule of One (North Star)</h2>
+        <h2 class="card-title">🎯 2. The Rule of One (Top Priority for Today)</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Keep <em>only one</em> main task here at a time so your brain isn't paralyzed by ten competing priorities.
@@ -1009,45 +946,43 @@
         <div id="northStarStarterWrap"></div>
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;" id="northStarActions"></div>
       </div>
-      <div class="timer-bar">
-        <div class="timer-presets">
-          <button type="button" class="btn-soft mini-btn timer-preset" data-mins="2">2m (Micro-Step)</button>
-          <button type="button" class="btn-soft mini-btn timer-preset" data-mins="5">5m</button>
-          <button type="button" class="btn-soft mini-btn timer-preset" data-mins="10">10m</button>
-          <button type="button" class="btn-soft mini-btn timer-preset" data-mins="20">20m</button>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="timer-display" id="timerDisplay">02:00</span>
-          <button type="button" class="btn-primary mini-btn" id="timerStartBtn">▶ Start</button>
-          <button type="button" class="btn-soft mini-btn" id="timerResetBtn">↺</button>
-        </div>
-      </div>
     </section>
 
-    <!-- 4 & 5. 5-MIN DOPAMINE WINS + DAILY ANCHORS (REPEATING HABITS) -->
-    <div class="two-col">
-      <!-- 4. 5-MIN DOPAMINE WINS -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">⚡ 4. 5-Min Dopamine Wins</h2>
-        </div>
-        <div class="helper-guide">
-          <strong>What to do here:</strong> Keep 2–3 tiny, fast tasks here to build momentum before tackling anything heavier.
-        </div>
-        <form class="dump-input-row" id="quickWinForm">
-          <input type="text" id="quickWinInput" placeholder="Add a 5-min quick task..." autocomplete="off" />
-          <button type="submit" class="btn-soft">+ Add</button>
-        </form>
-        <ul class="task-list" id="quickWinList"></ul>
-      </section>
+    <!-- 3. 5-MIN DOPAMINE WINS -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">⚡ 3. 5-Min Dopamine Wins</h2>
+      </div>
+      <div class="helper-guide">
+        <strong>What to do here:</strong> Keep 2–3 tiny, fast tasks here to build momentum before tackling anything heavier—drag or use <strong>↑ / ↓</strong> to arrange your order.
+      </div>
+      <form class="dump-input-row" id="quickWinForm">
+        <input type="text" id="quickWinInput" placeholder="Add a 5-min quick task..." autocomplete="off" />
+        <button type="submit" class="btn-soft">+ Add</button>
+      </form>
+      <ul class="task-list" id="quickWinList"></ul>
+    </section>
 
+    <!-- 4. PARKED IDEAS (SAVE FOR LATER) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🅿️ 4. Parked Ideas (Save for Later)</h2>
+      </div>
+      <div class="helper-guide">
+        <strong>What to do here:</strong> Safely park non-urgent ideas here—they stay saved across tabs, browser restarts, and <em>Fresh Day Reset</em> until you focus them, send them back to Dump (<strong>🧠 Dump</strong>) to categorize, check them off, or delete them!
+      </div>
+      <ul class="task-list" id="parkedList"></ul>
+    </section>
+
+    <!-- 5 & 6. DAILY ANCHORS (REPEATING HABITS) + BONUS POINTS (BASIC NEEDS) -->
+    <div class="two-col">
       <!-- 5. DAILY ANCHORS (REPEATING HABITS) -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">🔁 5. Daily Anchors (Repeating Habits)</h2>
         </div>
         <div class="helper-guide">
-          <strong>What to do here:</strong> Check off repeating daily routines so you never wonder <em>"Did I already do that today?"</em> Checked items stay crossed off until you press <strong>Fresh Day Reset</strong>. Add, remove, or reorder with <strong>↑ / ↓</strong> anytime!
+          <strong>What to do here:</strong> Check off repeating daily routines so you never wonder <em>"Did I already do that today?"</em> Checked items stay crossed off until you press <strong>Fresh Day Reset</strong>. Add, remove, or reorder with drag-and-drop or <strong>↑ / ↓</strong> anytime!
         </div>
         <form class="dump-input-row" id="habitForm">
           <input type="text" id="habitInput" placeholder="Add a repeating daily task (e.g., feed sourdough starter)..." autocomplete="off" />
@@ -1055,18 +990,18 @@
         </form>
         <ul class="task-list" id="habitList"></ul>
       </section>
-    </div>
 
-    <!-- 6. BODY & SENSORY CHECK -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🌿 6. Body &amp; Sensory Check (Basic Needs)</h2>
-      </div>
-      <div class="helper-guide">
-        <strong>What to do here:</strong> Executive dysfunction is often thirst, hunger, or sensory overload in disguise. Tap any chip you've done for an instant sparkle boost!
-      </div>
-      <div class="care-grid" id="careGrid"></div>
-    </section>
+      <!-- 6. BONUS POINTS (BASIC NEEDS) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌿 6. Bonus Points (Basic Needs)</h2>
+        </div>
+        <div class="helper-guide">
+          <strong>What to do here:</strong> Executive dysfunction is often thirst, hunger, or sensory overload in disguise. Tap any chip you've done for an instant sparkle boost!
+        </div>
+        <div class="care-grid" id="careGrid"></div>
+      </section>
+    </div>
 
     <!-- 7. GENTLE UNSTICKING PROMPT -->
     <section class="card">
@@ -1081,24 +1016,14 @@
       <textarea class="prompt-reply" id="promptReply" placeholder="Jot a quick, zero-pressure answer here..."></textarea>
     </section>
 
-    <!-- 8. LATER, NOT NEVER (PARKED & PERSISTENT) -->
+    <!-- 8. REVERSE TO-DO LIST (TODAY'S WINS) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🅿️ 8. Later, Not Never (Parked Ideas)</h2>
+        <h2 class="card-title">🏆 8. Reverse To-Do List (Today's Wins)</h2>
+        <button type="button" class="btn-danger-soft mini-btn" id="clearAllWinsBtn">🗑️ Clear All</button>
       </div>
       <div class="helper-guide">
-        <strong>What to do here:</strong> Safely park non-urgent ideas here—they stay saved across tabs, browser restarts, and <em>Fresh Day Reset</em> until you focus them, send them back to Dump (<strong>🧠 Dump</strong>) to categorize, check them off, or delete them!
-      </div>
-      <ul class="task-list" id="parkedList"></ul>
-    </section>
-
-    <!-- 9. REVERSE TO-DO LIST (TODAY'S WINS) -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🏆 9. Reverse To-Do List (Today's Wins)</h2>
-      </div>
-      <div class="helper-guide">
-        <strong>What to do here:</strong> Every task, daily anchor, self-care chip, and wheel spin you complete automatically lands here. Checked something off by accident? Tap <strong>↩️ Dump</strong> to undo it!
+        <strong>What to do here:</strong> Every task, daily anchor, self-care chip, and wheel spin you complete automatically lands here. Checked something off by accident? Tap <strong>↩️ Dump</strong> to undo it, or <strong>✕</strong> to remove an entry.
       </div>
       <form class="dump-input-row" id="manualWinForm">
         <input type="text" id="manualWinInput" placeholder="Log something you already did (even brushing teeth counts!)..." autocomplete="off" />
@@ -1107,10 +1032,10 @@
       <ul class="wins-list" id="winsList"></ul>
     </section>
 
-    <!-- BONUS: SMALL-WIN PRIZE WHEEL -->
+    <!-- EXTRA BONUS: SMALL-WIN PRIZE WHEEL -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🎡 Bonus: Small-Win Prize Wheel!</h2>
+        <h2 class="card-title">🎡 Extra Bonus: Small-Win Prize Wheel!</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Want an easy dopamine win without deciding what to do? Pick a category and tap <strong>SPIN!</strong> in the center of the wheel—then click <strong>✅ Did It!</strong> to log it straight into Today's Wins.
@@ -1163,7 +1088,6 @@
     }
 
     const DEFAULT_STATE = {
-      battery: "",
       dump: [],
       northStar: "",
       northStarFirstStep: "",
@@ -1196,7 +1120,6 @@
         return { ...DEFAULT_STATE, dailyHabits: cloneDefaultHabits() };
       }
       return {
-        battery: typeof rawObj.battery === "string" ? rawObj.battery : "",
         dump: Array.isArray(rawObj.dump) ? rawObj.dump : [],
         northStar: typeof rawObj.northStar === "string" ? rawObj.northStar : "",
         northStarFirstStep: typeof rawObj.northStarFirstStep === "string" ? rawObj.northStarFirstStep : "",
@@ -1227,7 +1150,6 @@
         doneHabitsCount * 2 +
         customHabitsDelta +
         (s.careDone ? s.careDone.length : 0) +
-        (s.battery ? 1 : 0) +
         (s.promptReply ? 1 : 0)
       );
     }
@@ -1563,31 +1485,159 @@
       spawnConfettiBurst(triggerEl);
     }
 
-    // ---------- 1. BATTERY CHECK-IN ----------
-    const BATTERY_MESSAGES = {
-      fumes: "🪫 Running on Fumes (0–25%): Be extra gentle today. Drink water, pick one 2-minute micro-step or a self-care chip, and rest guilt-free.",
-      low: "🔋 Low-to-Moderate (26–50%): Keep things light. Knock out 1 or 2 five-minute wins or spin the bonus wheel for easy momentum.",
-      steady: "🔋 Steady Energy (51–75%): Great baseline! Pick ONE North Star task, warm up with a quick win, and pace yourself.",
-      hyperfocus: "⚡ Spark / Hyperfocus (76–100%): Ride the momentum wave on your North Star task! Use the 20m timer so you remember water & stretches."
-    };
+    // ---------- DRAG & DROP REORDER ENGINE ----------
+    let dragState = null;
 
-    function renderBattery() {
-      document.querySelectorAll(".battery-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.level === state.battery);
-      });
-      const adviceEl = document.getElementById("batteryAdvice");
-      adviceEl.textContent = BATTERY_MESSAGES[state.battery] || "Pick your current energy level above for a gentle pacing nudge.";
+    function getListArrayByKey(key) {
+      if (key === "dump") return state.dump;
+      if (key === "quickWins") return state.quickWins;
+      if (key === "parked") return state.parked;
+      if (key === "dailyHabits") return state.dailyHabits;
+      return null;
     }
 
-    document.getElementById("batteryGrid").addEventListener("click", e => {
-      const btn = e.target.closest(".battery-btn");
-      if (!btn) return;
-      state.battery = btn.dataset.level;
-      saveState();
-      renderBattery();
+    function renderListByKey(key) {
+      if (key === "dump") renderDump();
+      else if (key === "quickWins") renderQuickWins();
+      else if (key === "parked") renderParked();
+      else if (key === "dailyHabits") renderDailyHabits();
+    }
+
+    function clearDragIndicators() {
+      document.querySelectorAll("[data-reorder-item]").forEach(el => {
+        el.classList.remove("is-dragging", "drag-over-top", "drag-over-bottom");
+      });
+    }
+
+    document.addEventListener("dragstart", e => {
+      const handle = e.target.closest(".drag-handle");
+      const itemEl = e.target.closest("[data-reorder-item]");
+      if (!itemEl) return;
+      if (!handle && e.target.closest("button, input, textarea, select, a, [role='checkbox']")) {
+        e.preventDefault();
+        return;
+      }
+      const listKey = itemEl.dataset.reorderList;
+      const fromIdx = Number(itemEl.dataset.reorderItem);
+      dragState = { listKey, fromIdx, toIdx: fromIdx, placeAfter: false };
+      itemEl.classList.add("is-dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        try { e.dataTransfer.setData("text/plain", String(fromIdx)); } catch (err) {}
+      }
     });
 
-    // ---------- 2. BRAIN DUMP ----------
+    document.addEventListener("dragover", e => {
+      if (!dragState) return;
+      const targetEl = e.target.closest("[data-reorder-item]");
+      if (!targetEl || targetEl.dataset.reorderList !== dragState.listKey) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+
+      const rect = targetEl.getBoundingClientRect();
+      const placeAfter = (e.clientY - rect.top) > rect.height / 2;
+      dragState.toIdx = Number(targetEl.dataset.reorderItem);
+      dragState.placeAfter = placeAfter;
+
+      document.querySelectorAll(`[data-reorder-list="${dragState.listKey}"]`).forEach(el => {
+        el.classList.remove("drag-over-top", "drag-over-bottom");
+      });
+      if (Number(targetEl.dataset.reorderItem) !== dragState.fromIdx) {
+        targetEl.classList.add(placeAfter ? "drag-over-bottom" : "drag-over-top");
+      }
+    });
+
+    document.addEventListener("drop", e => {
+      if (!dragState) return;
+      const targetEl = e.target.closest("[data-reorder-item]");
+      if (!targetEl || targetEl.dataset.reorderList !== dragState.listKey) return;
+      e.preventDefault();
+
+      const arr = getListArrayByKey(dragState.listKey);
+      if (!Array.isArray(arr)) return;
+
+      const fromIdx = dragState.fromIdx;
+      let insertIdx = Number(targetEl.dataset.reorderItem) + (dragState.placeAfter ? 1 : 0);
+      if (fromIdx < insertIdx) insertIdx--;
+      insertIdx = Math.max(0, Math.min(arr.length - 1, insertIdx));
+
+      const keyToRender = dragState.listKey;
+      dragState = null;
+      clearDragIndicators();
+
+      if (fromIdx !== insertIdx && fromIdx >= 0 && fromIdx < arr.length) {
+        const [moved] = arr.splice(fromIdx, 1);
+        arr.splice(insertIdx, 0, moved);
+        saveState();
+        renderListByKey(keyToRender);
+      }
+    });
+
+    document.addEventListener("dragend", () => {
+      dragState = null;
+      clearDragIndicators();
+    });
+
+    // Touch drag support on .drag-handle for tablets / phones
+    let touchDrag = null;
+    document.addEventListener("touchstart", e => {
+      const handle = e.target.closest(".drag-handle");
+      if (!handle) return;
+      const itemEl = handle.closest("[data-reorder-item]");
+      if (!itemEl || !e.touches || !e.touches.length) return;
+      const listKey = itemEl.dataset.reorderList;
+      const fromIdx = Number(itemEl.dataset.reorderItem);
+      touchDrag = { listKey, fromIdx, currentTargetIdx: fromIdx, placeAfter: false };
+      itemEl.classList.add("is-dragging");
+    }, { passive: true });
+
+    document.addEventListener("touchmove", e => {
+      if (!touchDrag || !e.touches || !e.touches.length) return;
+      const touch = e.touches[0];
+      const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+      const targetEl = elUnder ? elUnder.closest("[data-reorder-item]") : null;
+
+      document.querySelectorAll(`[data-reorder-list="${touchDrag.listKey}"]`).forEach(el => {
+        el.classList.remove("drag-over-top", "drag-over-bottom");
+      });
+
+      if (targetEl && targetEl.dataset.reorderList === touchDrag.listKey) {
+        e.preventDefault();
+        const rect = targetEl.getBoundingClientRect();
+        const placeAfter = (touch.clientY - rect.top) > rect.height / 2;
+        touchDrag.currentTargetIdx = Number(targetEl.dataset.reorderItem);
+        touchDrag.placeAfter = placeAfter;
+        if (touchDrag.currentTargetIdx !== touchDrag.fromIdx) {
+          targetEl.classList.add(placeAfter ? "drag-over-bottom" : "drag-over-top");
+        }
+      }
+    }, { passive: false });
+
+    function finishTouchDrag() {
+      if (!touchDrag) return;
+      const { listKey, fromIdx, currentTargetIdx, placeAfter } = touchDrag;
+      touchDrag = null;
+      clearDragIndicators();
+
+      const arr = getListArrayByKey(listKey);
+      if (!Array.isArray(arr)) return;
+
+      let insertIdx = currentTargetIdx + (placeAfter ? 1 : 0);
+      if (fromIdx < insertIdx) insertIdx--;
+      insertIdx = Math.max(0, Math.min(arr.length - 1, insertIdx));
+
+      if (fromIdx !== insertIdx && fromIdx >= 0 && fromIdx < arr.length) {
+        const [moved] = arr.splice(fromIdx, 1);
+        arr.splice(insertIdx, 0, moved);
+        saveState();
+        renderListByKey(listKey);
+      }
+    }
+
+    document.addEventListener("touchend", finishTouchDrag);
+    document.addEventListener("touchcancel", finishTouchDrag);
+
+    // ---------- 1. BRAIN DUMP ----------
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
@@ -1599,9 +1649,12 @@
         return;
       }
       list.innerHTML = state.dump.map((item, idx) => `
-        <li class="task-item">
+        <li class="task-item" draggable="true" data-reorder-list="dump" data-reorder-item="${idx}">
+          <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
           <span class="task-text">${escapeHtml(item)}</span>
           <div class="task-actions">
+            <button type="button" class="btn-soft mini-btn" data-action="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} title="Move up">↑</button>
+            <button type="button" class="btn-soft mini-btn" data-action="down" data-idx="${idx}" ${idx === state.dump.length - 1 ? "disabled" : ""} title="Move down">↓</button>
             <button type="button" class="btn-primary mini-btn" data-action="focus" data-idx="${idx}">🎯 Focus</button>
             <button type="button" class="btn-soft mini-btn" data-action="quick" data-idx="${idx}">⚡ 5-Min</button>
             <button type="button" class="btn-soft mini-btn" data-action="park" data-idx="${idx}">🅿️ Park</button>
@@ -1631,7 +1684,11 @@
       if (item === undefined) return;
       const action = btn.dataset.action;
 
-      if (action === "focus") {
+      if (action === "up" && idx > 0) {
+        [state.dump[idx - 1], state.dump[idx]] = [state.dump[idx], state.dump[idx - 1]];
+      } else if (action === "down" && idx < state.dump.length - 1) {
+        [state.dump[idx + 1], state.dump[idx]] = [state.dump[idx], state.dump[idx + 1]];
+      } else if (action === "focus") {
         if (state.northStar) state.dump.push(state.northStar);
         state.northStar = item;
         state.northStarFirstStep = "";
@@ -1652,7 +1709,7 @@
       renderAll();
     });
 
-    // ---------- 3. RULE OF ONE + TINY FIRST STEP + TIMER ----------
+    // ---------- 2. RULE OF ONE + TINY FIRST STEP ----------
     function renderNorthStar() {
       const textEl = document.getElementById("northStarText");
       const starterWrap = document.getElementById("northStarStarterWrap");
@@ -1679,6 +1736,7 @@
       actionsEl.innerHTML = `
         <button type="button" class="btn-mint" id="completeNorthStarBtn">🎉 Complete Focus Task!</button>
         <button type="button" class="btn-soft" id="parkNorthStarBtn">🅿️ Park for Later</button>
+        <button type="button" class="btn-danger-soft" id="removeNorthStarBtn" title="Remove focus task">✕ Remove</button>
       `;
     }
 
@@ -1716,63 +1774,15 @@
         state.northStarFirstStep = "";
         saveState();
         renderAll();
+      } else if (e.target.id === "removeNorthStarBtn") {
+        state.northStar = "";
+        state.northStarFirstStep = "";
+        saveState();
+        renderNorthStar();
       }
     });
 
-    let timerSeconds = 120;
-    let timerDefaultSeconds = 120;
-    let timerInterval = null;
-
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-      const s = String(timerSeconds % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-    }
-
-    document.querySelectorAll(".timer-preset").forEach(btn => {
-      btn.addEventListener("click", () => {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        document.getElementById("timerStartBtn").textContent = "▶ Start";
-        timerDefaultSeconds = Number(btn.dataset.mins) * 60;
-        timerSeconds = timerDefaultSeconds;
-        updateTimerDisplay();
-      });
-    });
-
-    document.getElementById("timerStartBtn").addEventListener("click", () => {
-      const startBtn = document.getElementById("timerStartBtn");
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        startBtn.textContent = "▶ Resume";
-        return;
-      }
-      getAudioCtx();
-      startBtn.textContent = "⏸ Pause";
-      timerInterval = setInterval(() => {
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerDisplay();
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          startBtn.textContent = "▶ Start";
-          playSparkleChime();
-          spawnConfettiBurst(document.getElementById("timerDisplay"));
-        }
-      }, 1000);
-    });
-
-    document.getElementById("timerResetBtn").addEventListener("click", () => {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      document.getElementById("timerStartBtn").textContent = "▶ Start";
-      timerSeconds = timerDefaultSeconds;
-      updateTimerDisplay();
-    });
-
-    // ---------- 4. 5-MIN DOPAMINE WINS ----------
+    // ---------- 3. 5-MIN DOPAMINE WINS ----------
     function renderQuickWins() {
       const list = document.getElementById("quickWinList");
       if (!state.quickWins.length) {
@@ -1780,9 +1790,12 @@
         return;
       }
       list.innerHTML = state.quickWins.map((item, idx) => `
-        <li class="quick-win-item">
+        <li class="quick-win-item" draggable="true" data-reorder-list="quickWins" data-reorder-item="${idx}">
+          <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
           <span class="task-text">${escapeHtml(item)}</span>
           <div class="task-actions">
+            <button type="button" class="btn-soft mini-btn" data-qaction="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} title="Move up">↑</button>
+            <button type="button" class="btn-soft mini-btn" data-qaction="down" data-idx="${idx}" ${idx === state.quickWins.length - 1 ? "disabled" : ""} title="Move down">↓</button>
             <button type="button" class="btn-mint mini-btn" data-qaction="done" data-idx="${idx}">✓ Done</button>
             <button type="button" class="btn-danger-soft mini-btn" data-qaction="del" data-idx="${idx}">✕</button>
           </div>
@@ -1807,12 +1820,81 @@
       const idx = Number(btn.dataset.idx);
       const item = state.quickWins[idx];
       if (!item) return;
+      const action = btn.dataset.qaction;
+
+      if (action === "up" && idx > 0) {
+        [state.quickWins[idx - 1], state.quickWins[idx]] = [state.quickWins[idx], state.quickWins[idx - 1]];
+        saveState();
+        renderQuickWins();
+        return;
+      }
+      if (action === "down" && idx < state.quickWins.length - 1) {
+        [state.quickWins[idx + 1], state.quickWins[idx]] = [state.quickWins[idx], state.quickWins[idx + 1]];
+        saveState();
+        renderQuickWins();
+        return;
+      }
+
       state.quickWins.splice(idx, 1);
       saveState();
       renderQuickWins();
-      if (btn.dataset.qaction === "done") {
+      if (action === "done") {
         addWin(item, "task", btn);
       }
+    });
+
+    // ---------- 4. PARKED IDEAS (SAVE FOR LATER) ----------
+    function renderParked() {
+      const list = document.getElementById("parkedList");
+      if (!state.parked.length) {
+        list.innerHTML = `<li class="empty-note">Nothing parked yet. Send non-urgent ideas here from your Brain Dump!</li>`;
+        return;
+      }
+      list.innerHTML = state.parked.map((item, idx) => `
+        <li class="task-item" draggable="true" data-reorder-list="parked" data-reorder-item="${idx}">
+          <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
+          <span class="rank-badge">#${idx + 1}</span>
+          <span class="task-text">${escapeHtml(item)}</span>
+          <div class="task-actions">
+            <button type="button" class="btn-soft mini-btn" data-paction="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="btn-soft mini-btn" data-paction="down" data-idx="${idx}" ${idx === state.parked.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="btn-primary mini-btn" data-paction="focus" data-idx="${idx}">🎯 Focus</button>
+            <button type="button" class="btn-soft mini-btn" data-paction="dump" data-idx="${idx}" title="Move back to Brain Dump">🧠 Dump</button>
+            <button type="button" class="btn-mint mini-btn" data-paction="done" data-idx="${idx}">✓</button>
+            <button type="button" class="btn-danger-soft mini-btn" data-paction="del" data-idx="${idx}">✕</button>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    document.getElementById("parkedList").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-paction]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      const item = state.parked[idx];
+      if (!item) return;
+      const action = btn.dataset.paction;
+
+      if (action === "up" && idx > 0) {
+        [state.parked[idx - 1], state.parked[idx]] = [state.parked[idx], state.parked[idx - 1]];
+      } else if (action === "down" && idx < state.parked.length - 1) {
+        [state.parked[idx + 1], state.parked[idx]] = [state.parked[idx], state.parked[idx + 1]];
+      } else if (action === "focus") {
+        if (state.northStar) state.parked.push(state.northStar);
+        state.northStar = item;
+        state.northStarFirstStep = "";
+        state.parked.splice(idx, 1);
+      } else if (action === "dump") {
+        state.parked.splice(idx, 1);
+        state.dump.unshift(item);
+      } else if (action === "done") {
+        state.parked.splice(idx, 1);
+        addWin(item, "task", btn);
+      } else if (action === "del") {
+        state.parked.splice(idx, 1);
+      }
+      saveState();
+      renderAll();
     });
 
     // ---------- 5. DAILY ANCHORS (REPEATING HABITS) ----------
@@ -1826,7 +1908,8 @@
         return;
       }
       list.innerHTML = state.dailyHabits.map((habit, idx) => `
-        <li class="anchor-item ${habit.done ? "is-done" : ""}">
+        <li class="anchor-item ${habit.done ? "is-done" : ""}" draggable="true" data-reorder-list="dailyHabits" data-reorder-item="${idx}">
+          <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
           <div class="anchor-main" data-haction="toggle" data-idx="${idx}" role="checkbox" aria-checked="${habit.done}" tabindex="0">
             <button type="button" class="anchor-check ${habit.done ? "checked" : ""}" data-haction="toggle" data-idx="${idx}" aria-label="Mark ${escapeHtml(habit.text)} ${habit.done ? "not done" : "done"}">${habit.done ? "✓" : ""}</button>
             <span class="anchor-text ${habit.done ? "done" : ""}">${escapeHtml(habit.text)}</span>
@@ -1909,7 +1992,7 @@
       }
     });
 
-    // ---------- 6. BODY & SENSORY CHECK (12 ITEMS) ----------
+    // ---------- 6. BONUS POINTS (BASIC NEEDS — 12 ITEMS) ----------
     const CARE_ITEMS = [
       "💧 Drank Water",
       "🍎 Ate Protein / Snack",
@@ -1950,7 +2033,7 @@
       }
     });
 
-    // ---------- 7. GENTLE UNSTICKING PROMPTS (15 PROMPTS) ----------
+    // ---------- 7. GENTLE UNSTICKING PROMPTS (15 PROMPTS, TRUE RANDOM SHUFFLE) ----------
     const PROMPTS = [
       "What is the literal, ridiculously small first physical action for your main task? (e.g., 'Open the tab', not 'Do taxes')",
       "Where is perfectionism stalling you today? What does a 'B-minus, done-is-better-than-perfect' version look like?",
@@ -1970,13 +2053,18 @@
     ];
 
     function renderPrompt() {
-      const idx = state.promptIndex % PROMPTS.length;
-      document.getElementById("promptText").textContent = PROMPTS[idx];
+      const safeIdx = ((state.promptIndex % PROMPTS.length) + PROMPTS.length) % PROMPTS.length;
+      document.getElementById("promptText").textContent = PROMPTS[safeIdx];
       document.getElementById("promptReply").value = state.promptReply || "";
     }
 
     document.getElementById("shufflePromptBtn").addEventListener("click", () => {
-      state.promptIndex = (state.promptIndex + 1) % PROMPTS.length;
+      const currentIdx = ((state.promptIndex % PROMPTS.length) + PROMPTS.length) % PROMPTS.length;
+      let nextIdx = Math.floor(Math.random() * PROMPTS.length);
+      if (PROMPTS.length > 1 && nextIdx === currentIdx) {
+        nextIdx = (currentIdx + 1 + Math.floor(Math.random() * (PROMPTS.length - 1))) % PROMPTS.length;
+      }
+      state.promptIndex = nextIdx;
       state.promptReply = "";
       saveState();
       renderPrompt();
@@ -1987,60 +2075,7 @@
       saveState();
     });
 
-    // ---------- 8. LATER, NOT NEVER (PARKED & PERSISTENT) ----------
-    function renderParked() {
-      const list = document.getElementById("parkedList");
-      if (!state.parked.length) {
-        list.innerHTML = `<li class="empty-note">Nothing parked yet. Send non-urgent ideas here from your Brain Dump!</li>`;
-        return;
-      }
-      list.innerHTML = state.parked.map((item, idx) => `
-        <li class="task-item">
-          <span class="rank-badge">#${idx + 1}</span>
-          <span class="task-text">${escapeHtml(item)}</span>
-          <div class="task-actions">
-            <button type="button" class="btn-soft mini-btn" data-paction="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
-            <button type="button" class="btn-soft mini-btn" data-paction="down" data-idx="${idx}" ${idx === state.parked.length - 1 ? "disabled" : ""}>↓</button>
-            <button type="button" class="btn-primary mini-btn" data-paction="focus" data-idx="${idx}">🎯 Focus</button>
-            <button type="button" class="btn-soft mini-btn" data-paction="dump" data-idx="${idx}" title="Move back to Brain Dump">🧠 Dump</button>
-            <button type="button" class="btn-mint mini-btn" data-paction="done" data-idx="${idx}">✓</button>
-            <button type="button" class="btn-danger-soft mini-btn" data-paction="del" data-idx="${idx}">✕</button>
-          </div>
-        </li>
-      `).join("");
-    }
-
-    document.getElementById("parkedList").addEventListener("click", e => {
-      const btn = e.target.closest("button[data-paction]");
-      if (!btn) return;
-      const idx = Number(btn.dataset.idx);
-      const item = state.parked[idx];
-      if (!item) return;
-      const action = btn.dataset.paction;
-
-      if (action === "up" && idx > 0) {
-        [state.parked[idx - 1], state.parked[idx]] = [state.parked[idx], state.parked[idx - 1]];
-      } else if (action === "down" && idx < state.parked.length - 1) {
-        [state.parked[idx + 1], state.parked[idx]] = [state.parked[idx], state.parked[idx + 1]];
-      } else if (action === "focus") {
-        if (state.northStar) state.parked.push(state.northStar);
-        state.northStar = item;
-        state.northStarFirstStep = "";
-        state.parked.splice(idx, 1);
-      } else if (action === "dump") {
-        state.parked.splice(idx, 1);
-        state.dump.unshift(item);
-      } else if (action === "done") {
-        state.parked.splice(idx, 1);
-        addWin(item, "task", btn);
-      } else if (action === "del") {
-        state.parked.splice(idx, 1);
-      }
-      saveState();
-      renderAll();
-    });
-
-    // ---------- 9. TODAY'S WINS (WITH UNDO BACK TO BRAIN DUMP / ANCHORS) ----------
+    // ---------- 8. TODAY'S WINS (WITH UNDO BACK TO BRAIN DUMP / ANCHORS + SINGLE REMOVE) ----------
     function renderWins() {
       const list = document.getElementById("winsList");
       if (!state.wins.length) {
@@ -2053,41 +2088,59 @@
           <div class="win-meta">
             <span class="win-time">${escapeHtml(w.time)}</span>
             <button type="button" class="btn-soft mini-btn" data-waction="undump" data-idx="${idx}" title="Undo / move back to Brain Dump">↩️ Dump</button>
+            <button type="button" class="btn-danger-soft mini-btn" data-waction="del" data-idx="${idx}" title="Remove win">✕</button>
           </div>
         </li>
       `).join("");
     }
 
     document.getElementById("winsList").addEventListener("click", e => {
-      const btn = e.target.closest("button[data-waction='undump']");
+      const btn = e.target.closest("button[data-waction]");
       if (!btn) return;
       const idx = Number(btn.dataset.idx);
       const winItem = state.wins[idx];
       if (!winItem) return;
+      const action = btn.dataset.waction;
 
-      state.wins.splice(idx, 1);
-
-      if (winItem.text.startsWith("Daily Anchor: ")) {
-        const habitText = winItem.text.replace("Daily Anchor: ", "");
-        const matchingHabit = Array.isArray(state.dailyHabits)
-          ? state.dailyHabits.find(h => h.text === habitText)
-          : null;
-        if (matchingHabit) {
-          matchingHabit.done = false;
-        } else {
-          state.dump.unshift(habitText);
-        }
-      } else if (winItem.text.startsWith("Self-Care: ")) {
-        const careLabel = winItem.text.replace("Self-Care: ", "");
-        const careIdx = state.careDone.indexOf(careLabel);
-        if (careIdx !== -1) state.careDone.splice(careIdx, 1);
-        state.dump.unshift(careLabel);
-      } else {
-        state.dump.unshift(winItem.text);
+      if (action === "del") {
+        state.wins.splice(idx, 1);
+        saveState();
+        renderWins();
+        return;
       }
 
+      if (action === "undump") {
+        state.wins.splice(idx, 1);
+
+        if (winItem.text.startsWith("Daily Anchor: ")) {
+          const habitText = winItem.text.replace("Daily Anchor: ", "");
+          const matchingHabit = Array.isArray(state.dailyHabits)
+            ? state.dailyHabits.find(h => h.text === habitText)
+            : null;
+          if (matchingHabit) {
+            matchingHabit.done = false;
+          } else {
+            state.dump.unshift(habitText);
+          }
+        } else if (winItem.text.startsWith("Self-Care: ")) {
+          const careLabel = winItem.text.replace("Self-Care: ", "");
+          const careIdx = state.careDone.indexOf(careLabel);
+          if (careIdx !== -1) state.careDone.splice(careIdx, 1);
+          state.dump.unshift(careLabel);
+        } else {
+          state.dump.unshift(winItem.text);
+        }
+
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById("clearAllWinsBtn").addEventListener("click", () => {
+      if (!state.wins.length) return;
+      state.wins = [];
       saveState();
-      renderAll();
+      renderWins();
     });
 
     document.getElementById("manualWinForm").addEventListener("submit", e => {
@@ -2099,7 +2152,7 @@
       addWin(val, "task", e.submitter || input);
     });
 
-    // ---------- BONUS: SMALL-WIN PRIZE WHEEL (15 CATEGORIES, 120 TASKS) ----------
+    // ---------- EXTRA BONUS: SMALL-WIN PRIZE WHEEL (15 CATEGORIES, 120 TASKS) ----------
     const SMALL_WIN_CATEGORIES = {
       bedroom: {
         label: "🛏️ Bedroom",
@@ -2312,6 +2365,7 @@
     let wheelRotation = 0;
     let wheelSpinning = false;
     let currentWheelTask = "";
+    let lastWheelIdx = -1;
 
     function populateWheelCategories() {
       const sel = document.getElementById("wheelCategorySelect");
@@ -2381,7 +2435,11 @@
       const cat = SMALL_WIN_CATEGORIES[state.wheelCategory] || SMALL_WIN_CATEGORIES.bedroom;
       const tasks = cat.tasks;
       const sliceAngle = 360 / tasks.length;
-      const chosenIdx = Math.floor(Math.random() * tasks.length);
+      let chosenIdx = Math.floor(Math.random() * tasks.length);
+      if (tasks.length > 1 && chosenIdx === lastWheelIdx) {
+        chosenIdx = (lastWheelIdx + 1 + Math.floor(Math.random() * (tasks.length - 1))) % tasks.length;
+      }
+      lastWheelIdx = chosenIdx;
 
       const targetMod = (360 - (chosenIdx * sliceAngle + sliceAngle / 2) + 360) % 360;
       const currentMod = ((wheelRotation % 360) + 360) % 360;
@@ -2436,6 +2494,7 @@
     document.getElementById("wheelCategorySelect").addEventListener("change", e => {
       if (wheelSpinning) return;
       state.wheelCategory = e.target.value;
+      lastWheelIdx = -1;
       saveState();
       renderWheelSvg();
       currentWheelTask = "";
@@ -2533,7 +2592,6 @@
       const keepPromptIdx = state.promptIndex || 0;
 
       state = {
-        battery: "",
         dump: [],
         northStar: "",
         northStarFirstStep: "",
@@ -2550,12 +2608,7 @@
         updatedAt: Date.now()
       };
 
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerDefaultSeconds = 120;
-      timerSeconds = 120;
-      document.getElementById("timerStartBtn").textContent = "▶ Start";
-
+      lastWheelIdx = -1;
       currentWheelTask = "";
       document.getElementById("wheelResultBadge").textContent = "Ready to Spin";
       document.getElementById("wheelResultText").textContent = "Tap SPIN! in the center of the wheel for a quick win!";
@@ -2571,7 +2624,6 @@
     function renderAll() {
       document.getElementById("fanfareSelect").value = state.fanfare || "derby";
       renderMuteButton();
-      renderBattery();
       renderDump();
       renderNorthStar();
       renderQuickWins();
@@ -2582,7 +2634,6 @@
       renderWins();
       populateWheelCategories();
       renderWheelSvg();
-      updateTimerDisplay();
     }
 
     renderAll();
