@@ -309,6 +309,25 @@
       border-color: rgba(255, 255, 255, 0.85);
     }
 
+    /* Section color-coding (color theory: warm = quick energy, cool = calm storage).
+       5-Min Wins is about momentum, so it wears a whisper-light sunrise gradient;
+       Parked Ideas is about resting safely, so it wears lavender-to-sky. */
+    .card-wins {
+      background: linear-gradient(165deg, rgba(255, 243, 214, 0.88), rgba(255, 228, 214, 0.78));
+    }
+
+    .card-wins #quickWinForm .btn-soft {
+      background: linear-gradient(120deg, #fdeeda, #fbeec2);
+    }
+
+    .card-parked {
+      background: linear-gradient(165deg, rgba(238, 232, 253, 0.88), rgba(219, 234, 254, 0.8));
+    }
+
+    .card-parked #parkedForm .btn-soft {
+      background: linear-gradient(120deg, #e6dcfc, #d3e7fd);
+    }
+
     .btn-mint {
       background: var(--mint);
       color: #ffffff;
@@ -1088,7 +1107,7 @@
     </section>
 
     <!-- 3. 5-MIN DOPAMINE WINS -->
-    <section class="card">
+    <section class="card card-wins">
       <div class="card-header">
         <h2 class="card-title">5-Min Dopamine Wins</h2>
       </div>
@@ -1103,7 +1122,7 @@
     </section>
 
     <!-- 4. PARKED IDEAS (SAVE FOR LATER) -->
-    <section class="card">
+    <section class="card card-parked">
       <div class="card-header">
         <h2 class="card-title">Parked Ideas — Save for Later</h2>
       </div>
