@@ -161,35 +161,35 @@
       font-size: clamp(2.6rem, 7.5vw, 4.3rem);
       /* H3 (Carey's pick from the chat previews, Dec 14): green on top
          fading down inside the letters — emerald at the top, green through
-         the middle, soft teal only at the very bottom edge */
-      background: linear-gradient(180deg, #1f9d63 0%, #2fae72 35%, #5ec96e 70%, #4fbfae 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      /* No outline and no stroke — the rainbow lives in the ::before layer
-         BEHIND the letters (text-shadow on the gradient text itself painted
-         pink over the fill in her screenshot, Dec 14). Bold is
-         browser-thickened; DM Serif ships one weight */
+         the middle, soft teal only at the very bottom edge. The gradient
+         lives on .title-front and the rainbow on .title-back: two stacked
+         sibling spans, because text-shadow painted ON gradient-clipped
+         text covers the fill (pink letters in Carey's screenshots), and a
+         ::before layer inside the clipped element painted over it too.
+         Sibling spans keep the rainbow reliably BEHIND the letters.
+         Bold is browser-thickened; DM Serif ships one weight */
       font-weight: 700;
       position: relative;
       z-index: 0;
     }
 
-    /* The rainbow shadow layer: a transparent copy of the glyphs behind the
-       title whose four tight colored shadows peek out around the letter
-       edges — pink right, blue left, yellow below, purple above. Kept at
-       1.5px so it hugs the letters and never fights readability */
-    .title-main::before {
-      content: attr(data-text);
+    .title-back {
       position: absolute;
       inset: 0;
       z-index: -1;
       color: transparent;
       -webkit-text-fill-color: transparent;
-      background: none;
       text-shadow: 1.5px 0 0 #f98a9e, -1.5px 0 0 #7cc7e8, 0 1.5px 0 #ffe066, 0 -1.5px 0 #b197fc;
       pointer-events: none;
       white-space: nowrap;
+    }
+
+    .title-front {
+      position: relative;
+      background: linear-gradient(180deg, #1f9d63 0%, #2fae72 35%, #5ec96e 70%, #4fbfae 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
 
@@ -1232,7 +1232,7 @@
     <header>
       <div class="title-row">
         <h1 class="app-title">
-          <span class="title-main" data-text="✦ Mind Shift">✦ Mind Shift</span><span class="title-sub">: ADHD Brain Dump &amp; Daily Planner</span>
+          <span class="title-main"><span class="title-back" aria-hidden="true">✦ Mind Shift</span><span class="title-front">✦ Mind Shift</span></span><span class="title-sub">: ADHD Brain Dump &amp; Daily Planner</span>
         </h1>
       </div>
 
