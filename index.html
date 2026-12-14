@@ -58,12 +58,8 @@
       100% { background-position: 0% 40%; }
     }
 
-    /* The whole star field drifts very slowly together, so the static tile
-       and the floating twinkles feel like one sky instead of two systems */
-    @keyframes starDrift {
-      from { background-position: 0 0; }
-      to { background-position: 60px 40px; }
-    }
+    /* Carey (Dec 14): the sky is completely still — stars upright and solid,
+       nothing tilted, nothing moving, nothing hollow */
 
     /* Sparkle layer: static CSS star field + the floating twinkles */
     .sparkles-layer {
@@ -72,14 +68,12 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      animation: starDrift 70s ease-in-out infinite alternate;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cdefs%3E%3ClinearGradient id='h1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbcfe0'/%3E%3Cstop offset='0.55' stop-color='%23f9a8d4'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='h2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23bbf7d0'/%3E%3Cstop offset='0.55' stop-color='%236ee7b7'/%3E%3Cstop offset='1' stop-color='%237dd3fc'/%3E%3C/linearGradient%3E%3ClinearGradient id='h3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fde68a'/%3E%3Cstop offset='0.55' stop-color='%23fdba74'/%3E%3Cstop offset='1' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='h4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ddd6fe'/%3E%3Cstop offset='0.55' stop-color='%23c4b5fd'/%3E%3Cstop offset='1' stop-color='%2393c5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='h5' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fecdd3'/%3E%3Cstop offset='0.55' stop-color='%23fda4af'/%3E%3Cstop offset='1' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='h6' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a5f3fc'/%3E%3Cstop offset='0.55' stop-color='%237dd3fc'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fef3c7'/%3E%3Cstop offset='0.55' stop-color='%23fde68a'/%3E%3Cstop offset='1' stop-color='%23fdba74'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(42 34) scale(1.1)' fill='url(%23h3)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(150 74) rotate(20) scale(0.8)' fill='url(%23h1)' fill-opacity='0.6'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(268 40) rotate(-12) scale(0.55)' fill='url(%23h2)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(322 128) rotate(15) scale(0.9)' fill='url(%23h4)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(92 152) scale(0.45)' fill='url(%23h5)' fill-opacity='0.6'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(214 178) rotate(-18) scale(1)' fill='url(%23h6)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(330 246) rotate(25) scale(0.6)' fill='url(%23h1)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(56 252) rotate(-8) scale(0.85)' fill='url(%23h2)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(168 302) rotate(12) scale(0.5)' fill='url(%23h3)' fill-opacity='0.6'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(282 322) rotate(30) scale(0.75)' fill='url(%23h5)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(124 338) rotate(-20) scale(0.55)' fill='url(%23h4)' fill-opacity='0.55'/%3E%3Cg transform='translate(298 172) scale(0.75)'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z' fill='url(%23m1)' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cdefs%3E%3ClinearGradient id='h1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbcfe0'/%3E%3Cstop offset='0.55' stop-color='%23f9a8d4'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='h2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23bbf7d0'/%3E%3Cstop offset='0.55' stop-color='%236ee7b7'/%3E%3Cstop offset='1' stop-color='%237dd3fc'/%3E%3C/linearGradient%3E%3ClinearGradient id='h3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fde68a'/%3E%3Cstop offset='0.55' stop-color='%23fdba74'/%3E%3Cstop offset='1' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='h4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ddd6fe'/%3E%3Cstop offset='0.55' stop-color='%23c4b5fd'/%3E%3Cstop offset='1' stop-color='%2393c5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='h5' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fecdd3'/%3E%3Cstop offset='0.55' stop-color='%23fda4af'/%3E%3Cstop offset='1' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='h6' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a5f3fc'/%3E%3Cstop offset='0.55' stop-color='%237dd3fc'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fef3c7'/%3E%3Cstop offset='0.55' stop-color='%23fde68a'/%3E%3Cstop offset='1' stop-color='%23fdba74'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(42 34) scale(1.1)' fill='url(%23h3)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(150 74) scale(0.8)' fill='url(%23h1)' fill-opacity='0.6'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(268 40) scale(0.55)' fill='url(%23h2)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(322 128) scale(0.9)' fill='url(%23h4)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(92 152) scale(0.45)' fill='url(%23h5)' fill-opacity='0.6'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(214 178) scale(1)' fill='url(%23h6)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(330 246) scale(0.6)' fill='url(%23h1)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(56 252) scale(0.85)' fill='url(%23h2)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(168 302) scale(0.5)' fill='url(%23h3)' fill-opacity='0.6'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(282 322) scale(0.75)' fill='url(%23h5)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(124 338) scale(0.55)' fill='url(%23h4)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(200 108) scale(0.4)' fill='url(%23h4)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(24 190) scale(0.35)' fill='url(%23h6)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(196 232) scale(0.38)' fill='url(%23h2)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(108 96) scale(0.42)' fill='url(%23h1)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(344 60) scale(0.36)' fill='url(%23h5)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(252 282) scale(0.4)' fill='url(%23h3)' fill-opacity='0.5'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(76 316) scale(0.34)' fill='url(%23h6)' fill-opacity='0.55'/%3E%3Cpath d='M0 -10 L2.4 -2.6 L10 0 L2.4 2.6 L0 10 L-2.4 2.6 L-10 0 L-2.4 -2.6 Z' transform='translate(20 84) scale(0.38)' fill='url(%23h4)' fill-opacity='0.5'/%3E%3Cg transform='translate(298 172) scale(0.75)'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z' fill='url(%23m1)' fill-opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     /* Floating twinkles wear light pastel gradients (gradient-clipped text
-       with a soft drop-shadow glow in place of text-shadow). The moon sits
-       up by the header where the sky is visible; two tiny ones hug the page
-       edges so the sides sparkle while scrolling */
+       with a soft drop-shadow glow in place of text-shadow). Solid glyphs
+       only — Carey doesn't like the hollow ✧ or the outline crescent */
     .twinkle {
       position: absolute;
       background: linear-gradient(135deg, #fbcfe0, #ddd6fe);
@@ -89,7 +83,6 @@
       color: transparent;
       filter: drop-shadow(0 0 6px rgba(249, 168, 212, 0.35));
       font-size: 1.45rem;
-      animation: floatTwinkle 6s ease-in-out infinite;
       user-select: none;
     }
 
@@ -99,15 +92,10 @@
     .twinkle:nth-child(4) { top: 62%; left: 92%; background: linear-gradient(135deg, #ddd6fe, #bae6fd); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(196, 181, 253, 0.35)); animation-delay: 0.7s; font-size: 1.5rem; }
     .twinkle:nth-child(5) { top: 82%; left: 10%; background: linear-gradient(135deg, #fef3c7, #fed7aa); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.35)); animation-delay: 3.1s; font-size: 1.25rem; }
     .twinkle:nth-child(6) { top: 24%; left: 48%; background: linear-gradient(135deg, #bae6fd, #bbf7d0); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(110, 231, 183, 0.3)); animation-delay: 4s; font-size: 0.95rem; }
-    .twinkle:nth-child(7) { top: 3.5%; left: 84%; background: linear-gradient(135deg, #fef3c7, #fbbf24); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.5)); animation-delay: 1.8s; font-size: 1.55rem; }
-    .twinkle:nth-child(8) { top: 70%; left: 30%; background: linear-gradient(135deg, #fbcfe0, #bae6fd); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(249, 168, 212, 0.3)); animation-delay: 2.9s; font-size: 0.8rem; }
-    .twinkle:nth-child(9) { top: 55%; left: 2.5%; background: linear-gradient(135deg, #ddd6fe, #fbcfe0); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(196, 181, 253, 0.3)); animation-delay: 0.4s; font-size: 0.85rem; }
-    .twinkle:nth-child(10) { top: 88%; left: 94%; background: linear-gradient(135deg, #bae6fd, #fbcfe0); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.3)); animation-delay: 3.6s; font-size: 0.9rem; }
+    .twinkle:nth-child(7) { top: 70%; left: 30%; background: linear-gradient(135deg, #fbcfe0, #bae6fd); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(249, 168, 212, 0.3)); font-size: 0.8rem; }
+    .twinkle:nth-child(8) { top: 55%; left: 2.5%; background: linear-gradient(135deg, #ddd6fe, #fbcfe0); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(196, 181, 253, 0.3)); font-size: 0.85rem; }
+    .twinkle:nth-child(9) { top: 88%; left: 94%; background: linear-gradient(135deg, #bae6fd, #fbcfe0); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.3)); font-size: 0.9rem; }
 
-    @keyframes floatTwinkle {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
-      50% { transform: translateY(-10px) scale(1.22); opacity: 0.9; }
-    }
 
     .container {
       max-width: 960px;
@@ -1160,14 +1148,13 @@
   </svg>
   <div class="sparkles-layer" aria-hidden="true">
     <span class="twinkle">✦</span>
-    <span class="twinkle">✧</span>
+    <span class="twinkle">✦</span>
     <span class="twinkle">⋆</span>
     <span class="twinkle">✦</span>
-    <span class="twinkle">✧</span>
+    <span class="twinkle">✦</span>
     <span class="twinkle">⋆</span>
-    <span class="twinkle">☾</span>
     <span class="twinkle">⋆</span>
-    <span class="twinkle">✧</span>
+    <span class="twinkle">✦</span>
     <span class="twinkle">⋆</span>
   </div>
 
