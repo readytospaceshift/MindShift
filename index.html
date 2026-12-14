@@ -562,7 +562,8 @@
 
     /* The wins-list Dump button sends an entry back to Brain Dump, so it
        wears Brain Dump's pink family instead of plain white */
-    button[data-waction="undump"] {
+    button[data-waction="undump"],
+    button[data-paction="dump"] {
       background: linear-gradient(120deg, #fbcfe0, #f78fb8);
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(190, 24, 93, 0.25);
@@ -803,7 +804,9 @@
        press bounce — because Done is the dopamine tap that fires the fanfare */
     button[data-action="done"],
     button[data-qaction="done"],
-    button[data-paction="done"] {
+    button[data-paction="done"],
+    #completeNorthStarBtn,
+    #wheelCompleteBtn:not(:disabled) {
       background: linear-gradient(115deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(120deg, #7ed492 0%, #2fae72 100%);
       box-shadow: 0 5px 16px rgba(47, 174, 114, 0.45);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -811,7 +814,9 @@
 
     button[data-action="done"]:active,
     button[data-qaction="done"]:active,
-    button[data-paction="done"]:active {
+    button[data-paction="done"]:active,
+    #completeNorthStarBtn:active,
+    #wheelCompleteBtn:not(:disabled):active {
       transform: scale(1.14);
       box-shadow: 0 7px 20px rgba(47, 174, 114, 0.55);
     }
@@ -881,10 +886,11 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--holo);
-      color: #fff;
+      background: linear-gradient(120deg, #fdeef6, #ece6fd 52%, #e0f6ec);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #8a6d4f;
       font-size: 0.76rem;
-      font-weight: 800;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
