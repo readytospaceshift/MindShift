@@ -629,9 +629,17 @@
     }
 
     .anchor-check.checked {
-      background: linear-gradient(120deg, #8fd3ab, #8ecfec);
+      background: linear-gradient(120deg, #b79ffa, #7cc4fa);
       border-color: transparent;
-      box-shadow: 0 2px 8px rgba(110, 200, 170, 0.3);
+      box-shadow: 0 2px 8px rgba(150, 130, 250, 0.35);
+    }
+
+    /* Done/check buttons wear purple-to-blue so they stand out from the mint actions */
+    button[data-action="done"],
+    button[data-qaction="done"],
+    button[data-paction="done"] {
+      background: linear-gradient(120deg, #b79ffa 0%, #7cc4fa 100%);
+      box-shadow: 0 4px 12px rgba(150, 130, 250, 0.35);
     }
 
     .anchor-text {
