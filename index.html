@@ -172,7 +172,7 @@
       font-weight: 700;
       /* Glowing outline (Carey's Canva-style ask, Dec 14): a bright rim on
          each letter plus the tight blurred copy behind it as the light bleed */
-      -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.95);
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
       position: relative;
       z-index: 0;
     }
@@ -189,8 +189,8 @@
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
       background: none;
-      filter: blur(5px);
-      opacity: 0.9;
+      filter: blur(6px);
+      opacity: 0.15;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -339,6 +339,18 @@
       border-color: rgba(196, 181, 253, 0.8);
     }
 
+    /* No outlines on buttons anywhere (Carey, Dec 14) — gradients and soft
+       shadows carry every button on their own. The Daily Anchor checkbox is
+       the one exception: its border IS the checkbox. The fanfare picker is a
+       select, named separately for the same treatment */
+    button:not(.anchor-check) {
+      border: none !important;
+    }
+
+    #fanfareSelect {
+      border: none !important;
+    }
+
     /* Header controls: quiet pastel rainbow, two steps smaller (Dec 14) so
        they stay utility-quiet next to the title */
     .header-controls .btn-soft,
@@ -346,6 +358,15 @@
     #fanfareSelect {
       font-size: 0.72rem;
       padding: 6px 10px;
+    }
+
+    /* No outlines on the header utility buttons (Carey, Dec 14) — the soft
+       gradients and shadows carry them on their own */
+    .header-controls .btn-soft,
+    .header-controls .btn-danger-soft,
+    #fanfareSelect,
+    #freshDayBtn {
+      border: none;
     }
 
     #fanfareSelect {
@@ -573,7 +594,7 @@
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(190, 80, 60, 0.25);
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(249, 138, 158, 0.38);
+      box-shadow: 0 2px 6px rgba(249, 138, 158, 0.22);
     }
 
     /* 1. Brain Dump */
@@ -745,7 +766,7 @@
       justify-content: space-between;
       gap: 8px;
       background: var(--glass);
-      border: 1px solid rgba(134, 239, 172, 0.75);
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
       border-radius: var(--radius-sm);
       box-shadow: 0 2px 8px rgba(150, 110, 170, 0.07);
       padding: 8px 11px;
@@ -1794,11 +1815,30 @@
       osc.stop(now + 0.045);
     }
 
+    // Last place the user actually tapped or clicked. Some Done handlers
+    // re-render their list before the celebration fires, which detaches the
+    // button — a detached button reports its position as 0,0, and the burst
+    // used to land in a random corner. The burst now falls back to the real
+    // click point, so it always goes off right where she tapped.
+    let lastPointerPos = null;
+    document.addEventListener("pointerdown", (e) => {
+      lastPointerPos = { x: e.clientX, y: e.clientY };
+    }, true);
+
     function spawnConfettiBurst(originEl) {
       const colors = ["#8b5cf6", "#ec4899", "#06b6d4", "#10b981", "#f59e0b", "#c084fc"];
-      const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      let cx, cy;
+      const rect = originEl && originEl.isConnected ? originEl.getBoundingClientRect() : null;
+      if (rect && (rect.width || rect.height)) {
+        cx = rect.left + rect.width / 2;
+        cy = rect.top + rect.height / 2;
+      } else if (lastPointerPos) {
+        cx = lastPointerPos.x;
+        cy = lastPointerPos.y;
+      } else {
+        cx = window.innerWidth / 2;
+        cy = window.innerHeight / 2;
+      }
 
       for (let i = 0; i < 24; i++) {
         const piece = document.createElement("div");
