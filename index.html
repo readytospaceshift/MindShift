@@ -136,12 +136,14 @@
 
     .title-main {
       font-size: clamp(2.6rem, 7.5vw, 4.3rem);
-      background: var(--mint);
+      /* Deeper green-to-blue than the button mint, so the title stands out
+         at the same size — buttons keep the lighter --mint */
+      background: linear-gradient(120deg, #57c78f 0%, #4aa8dd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      -webkit-text-stroke: 1px rgba(47, 107, 79, 0.45);
-      filter: drop-shadow(0 2px 12px rgba(110, 200, 170, 0.5));
+      -webkit-text-stroke: 1px rgba(31, 90, 64, 0.6);
+      filter: drop-shadow(0 2px 12px rgba(70, 170, 140, 0.55));
     }
 
     .title-sub {
