@@ -3142,7 +3142,7 @@
         {
           get: function () { return cardOf("dumpForm"); },
           title: "Brain Dump",
-          text: "Type everything in your head, exactly as it comes. No sorting or judging — each item gets its own buttons afterward."
+          text: "Type everything in your head, exactly as it comes. No sorting or judging — each item gets sorted later."
         },
         {
           get: function () { return cardOf("northStarText"); },
@@ -3161,8 +3161,13 @@
         },
         {
           get: function () { return cardOf("habitForm"); },
-          title: "Daily Anchors & Basic Needs",
-          text: "Your repeating daily habits. Below them: Bonus Points for basics like food, water, and rest."
+          title: "Daily Anchors",
+          text: "Your repeating daily habits — check them off here so you never have to wonder if you did them."
+        },
+        {
+          get: function () { return cardOf("careGrid"); },
+          title: "Bonus Points — Basic Needs",
+          text: "Tap the basics as you do them — food, water, rest. They earn points too."
         },
         {
           get: function () { return cardOf("shufflePromptBtn"); },
@@ -3176,8 +3181,13 @@
         },
         {
           get: function () { return cardOf("wheelCategorySelect"); },
-          title: "Prize Wheel & Header Tools",
-          text: "Spin for a small-win prize. Up top anytime: sound on/off, Backup (saves a restore code), Fresh Day Reset. That's it!"
+          title: "Prize Wheel",
+          text: "Spin the wheel for a small-win prize."
+        },
+        {
+          get: function () { return document.querySelector(".header-controls"); },
+          title: "Header Tools",
+          text: "Sound and celebration picks, Backup for a save code, Fresh Day Reset, and this tour — all up top."
         }
       ];
 
