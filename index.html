@@ -171,8 +171,8 @@
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
       background: none;
-      filter: blur(9px);
-      opacity: 0.85;
+      filter: blur(5px);
+      opacity: 0.9;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -187,8 +187,8 @@
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
       background: none;
-      filter: blur(22px);
-      opacity: 0.55;
+      filter: blur(11px);
+      opacity: 0.5;
       pointer-events: none;
       white-space: nowrap;
     }
@@ -404,6 +404,8 @@
       background: linear-gradient(120deg, #c9b3fa, #a8cdf5);
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(90, 70, 160, 0.3);
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(140, 110, 220, 0.35);
     }
 
     /* Spin Again wears a warm peach-to-pink sunset: warm hues invite another
@@ -564,9 +566,9 @@
        wears Brain Dump's pink family instead of plain white */
     button[data-waction="undump"],
     button[data-paction="dump"] {
-      background: linear-gradient(120deg, #fbcfe0, #f78fb8);
+      background: linear-gradient(120deg, #ffd3ae 0%, #f98a9e 55%, #fb7e63 100%);
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(190, 24, 93, 0.25);
+      text-shadow: 0 1px 2px rgba(190, 80, 60, 0.25);
     }
 
     /* 1. Brain Dump */
@@ -792,23 +794,26 @@
     }
 
     .anchor-check.checked {
-      background: linear-gradient(120deg, #7ed492, #2fae72);
+      background: linear-gradient(120deg, #7ed492 0%, #2fae72 45%, #12a5b4 100%);
       border-color: transparent;
-      box-shadow: 0 2px 8px rgba(47, 174, 114, 0.4);
+      box-shadow: 0 2px 8px rgba(16, 160, 130, 0.4);
     }
 
     /* Done buttons wear emerald green: green is the universal "complete" signal,
        analogous to the app's mint family but deeper, so it reads as the end state
-       and no longer blends into Park's purple-blue. The treatment is richer now —
-       a glossy sheen across the top, a deeper gradient and glow, and a springy
-       press bounce — because Done is the dopamine tap that fires the fanfare */
+       and no longer blends into Park's purple-blue. The gradient runs color to
+       color — light green through emerald into teal, like the title (Carey:
+       the old white sheen layer read as white-to-green and felt underwhelming,
+       Dec 14) — with a colored glow and a springy press bounce, because Done
+       is the dopamine tap that fires the fanfare. The same treatment covers
+       the two big completion buttons (Complete Focus Task, wheel Did It) */
     button[data-action="done"],
     button[data-qaction="done"],
     button[data-paction="done"],
     #completeNorthStarBtn,
     #wheelCompleteBtn:not(:disabled) {
-      background: linear-gradient(115deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(120deg, #7ed492 0%, #2fae72 100%);
-      box-shadow: 0 5px 16px rgba(47, 174, 114, 0.45);
+      background: linear-gradient(120deg, #7ed492 0%, #2fae72 45%, #12a5b4 100%);
+      box-shadow: 0 5px 16px rgba(16, 160, 130, 0.45);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -818,7 +823,7 @@
     #completeNorthStarBtn:active,
     #wheelCompleteBtn:not(:disabled):active {
       transform: scale(1.14);
-      box-shadow: 0 7px 20px rgba(47, 174, 114, 0.55);
+      box-shadow: 0 7px 20px rgba(16, 160, 130, 0.55);
     }
 
     .anchor-text {
@@ -1299,7 +1304,7 @@
         <h2 class="card-title">Parked Ideas — Save for Later</h2>
       </div>
       <div class="helper-guide">
-        <strong>What to do here:</strong> Safely park non-urgent ideas here—they stay saved across tabs, browser restarts, and <em>Fresh Day Reset</em> until you focus them, send them back to Dump (<strong>🧠 Dump</strong>) to categorize, check them off, or delete them!
+        <strong>What to do here:</strong> Safely park non-urgent ideas here—they stay saved across tabs, browser restarts, and <em>Fresh Day Reset</em> until you focus them, send them back to Dump (<strong>🧠 Re-Dump</strong>) to categorize, check them off, or delete them!
       </div>
       <form class="dump-input-row" id="parkedForm">
         <input type="text" id="parkedInput" placeholder="Type an idea to park it here..." autocomplete="off" />
@@ -2193,7 +2198,7 @@
             <button type="button" class="btn-soft mini-btn" data-paction="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
             <button type="button" class="btn-soft mini-btn" data-paction="down" data-idx="${idx}" ${idx === state.parked.length - 1 ? "disabled" : ""}>↓</button>
             <button type="button" class="btn-primary mini-btn" data-paction="focus" data-idx="${idx}">🎯 Focus</button>
-            <button type="button" class="btn-soft mini-btn" data-paction="dump" data-idx="${idx}" title="Move back to Brain Dump">🧠 Dump</button>
+            <button type="button" class="btn-soft mini-btn" data-paction="dump" data-idx="${idx}" title="Move back to Brain Dump">🧠 Re-Dump</button>
             <button type="button" class="btn-mint mini-btn" data-paction="done" data-idx="${idx}">✓ Done</button>
             <button type="button" class="btn-danger-soft mini-btn" data-paction="del" data-idx="${idx}">✕</button>
           </div>
@@ -2432,7 +2437,7 @@
           <span class="win-text">✨ ${escapeHtml(w.text)}</span>
           <div class="win-meta">
             <span class="win-time">${escapeHtml(w.time)}</span>
-            <button type="button" class="btn-soft mini-btn" data-waction="undump" data-idx="${idx}" title="Undo / move back to Brain Dump">↩️ Dump</button>
+            <button type="button" class="btn-soft mini-btn" data-waction="undump" data-idx="${idx}" title="Undo / move back to Brain Dump">↩️ Re-Dump</button>
             <button type="button" class="btn-danger-soft mini-btn" data-waction="del" data-idx="${idx}" title="Remove win">✕</button>
           </div>
         </li>
