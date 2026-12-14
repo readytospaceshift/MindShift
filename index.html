@@ -1186,6 +1186,78 @@
         animation: none;
       }
     }
+
+    /* ---------- First-Visit Guided Tour ---------- */
+    .tour-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: transparent;
+    }
+    .tour-spotlight {
+      position: fixed;
+      z-index: 901;
+      pointer-events: none;
+      border-radius: 18px;
+      box-shadow: 0 0 0 9999px rgba(40, 30, 60, 0.55), 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 24px rgba(240, 171, 252, 0.55);
+      transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+    }
+    .tour-card {
+      position: fixed;
+      z-index: 902;
+      width: min(340px, 92vw);
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 12px;
+      color: var(--ink);
+    }
+    .tour-veil[hidden],
+    .tour-spotlight[hidden],
+    .tour-card[hidden] {
+      display: none;
+    }
+    .tour-count {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tour-title {
+      font-family: "DM Serif Display", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 4px 0 6px;
+      color: var(--ink);
+    }
+    .tour-text {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .tour-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+    .tour-skip {
+      display: block;
+      margin: 8px auto 2px;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1257,6 +1329,7 @@
           </div>
           <button id="muteToggleBtn" class="btn-soft" type="button">🔊 Sound On</button>
           <button id="backupToggleBtn" class="btn-soft" type="button">📋 Backup</button>
+          <button id="tourStartBtn" class="btn-soft" type="button">✨ Take the Tour</button>
           <button id="freshDayBtn" class="btn-danger-soft" type="button">Fresh Day Reset</button>
           <span class="save-status-pill" id="saveStatusPill">💾 Auto-Saved (Multi-Layer)</span>
         </div>
@@ -1430,6 +1503,20 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- FIRST-VISIT GUIDED TOUR (overlay pieces; behavior lives at the end of the script below) -->
+  <div class="tour-veil" id="tourVeil" hidden></div>
+  <div class="tour-spotlight" id="tourSpotlight" hidden></div>
+  <div class="tour-card" id="tourCard" hidden role="dialog" aria-labelledby="tourTitle">
+    <div class="tour-count" id="tourCount">Step 1 of 9</div>
+    <h3 class="tour-title" id="tourTitle"></h3>
+    <p class="tour-text" id="tourText"></p>
+    <div class="tour-actions">
+      <button type="button" class="btn-soft" id="tourBackBtn">Back</button>
+      <button type="button" class="btn-mint" id="tourNextBtn">Next</button>
+    </div>
+    <button type="button" class="tour-skip" id="tourSkipBtn">Skip tour</button>
   </div>
 
   <script>
@@ -3033,6 +3120,202 @@
 
     renderAll();
     hydrateAndSelfHeal();
+
+    // ---------- FIRST-VISIT GUIDED TOUR ----------
+    (function initGuidedTour() {
+      var TOUR_KEY = "mindShiftTourSeen";
+
+      function byId(id) { return document.getElementById(id); }
+      function cardOf(id) {
+        var el = byId(id);
+        if (!el) return null;
+        if (el.closest) return el.closest(".card") || el;
+        return el;
+      }
+
+      var tourSteps = [
+        {
+          get: function () { return document.querySelector("header"); },
+          title: "Welcome to Mind Shift",
+          text: "This is your place to get the noise out of your head and into the app — no organizing, no pressure. Once it's out, you just start with the easiest win."
+        },
+        {
+          get: function () { return cardOf("dumpForm"); },
+          title: "Brain Dump",
+          text: "Type everything that's floating around your head, exactly as it comes. No sorting or judging while you dump — afterward, each item gets buttons to finish it, make it a quick win, or park it for later."
+        },
+        {
+          get: function () { return cardOf("northStarText"); },
+          title: "The Rule of One",
+          text: "Pick just ONE top priority so today has a headline instead of ten competing ones. Not sure which? The app can suggest a starter from your dump."
+        },
+        {
+          get: function () { return cardOf("quickWinForm"); },
+          title: "5-Min Dopamine Wins",
+          text: "Tiny tasks that take five minutes or less, for when you need a little momentum. Checking one off is a real win — let it pull you forward."
+        },
+        {
+          get: function () { return cardOf("parkedForm"); },
+          title: "Parked Ideas",
+          text: "Good ideas that aren't for today live here, safe and saved, so they stop nagging at you. When the time is right, un-dump one right back into your Brain Dump."
+        },
+        {
+          get: function () { return cardOf("habitForm"); },
+          title: "Daily Anchors & Basic Needs",
+          text: "Your repeating habits live here, so you never have to wonder if you already did them today. Right alongside are Bonus Points for the basics — eating, water, rest — because those count too."
+        },
+        {
+          get: function () { return cardOf("shufflePromptBtn"); },
+          title: "Gentle Unsticking Prompt",
+          text: "Feeling frozen? Shuffle a gentle prompt and jot down any answer that comes — messy is perfect. There's no wrong answer and zero pressure."
+        },
+        {
+          get: function () { return cardOf("manualWinForm"); },
+          title: "Reverse To-Do List",
+          text: "Instead of only staring at what's left, log what you ALREADY did today. Every bit of it counts — and on hard days, this list tells the truth."
+        },
+        {
+          get: function () { return cardOf("wheelCategorySelect"); },
+          title: "Prize Wheel & Header Tools",
+          text: "Spin the wheel for a small-win prize when you can't decide what to do next. And up top anytime: sound on or off, Backup saves a code you can restore anywhere, and Fresh Day Reset clears the day. That's the whole tour — you've got this."
+        }
+      ];
+
+      var tourIdx = -1;
+      var tourActive = false;
+      var spotEl = null;
+      var spotSavedPointer = "";
+      var repositionQueued = false;
+
+      function tourSeen() {
+        try { return !!window.localStorage.getItem(TOUR_KEY); } catch (e) { return false; }
+      }
+      function markTourSeen() {
+        try { window.localStorage.setItem(TOUR_KEY, "1"); } catch (e) {}
+      }
+      function isUsable(el) {
+        if (!el) return false;
+        try {
+          var cs = window.getComputedStyle(el);
+          if (cs && (cs.display === "none" || cs.visibility === "hidden")) return false;
+        } catch (e) {}
+        return true;
+      }
+      function findStep(from, dir) {
+        var i = from;
+        while (i >= 0 && i < tourSteps.length) {
+          if (isUsable(tourSteps[i].get())) return i;
+          i += dir;
+        }
+        return -1;
+      }
+      function clearSpot() {
+        if (spotEl) {
+          spotEl.style.pointerEvents = spotSavedPointer;
+          spotEl = null;
+          spotSavedPointer = "";
+        }
+      }
+      function positionTour() {
+        if (!tourActive || tourIdx < 0) return;
+        var target = tourSteps[tourIdx].get();
+        if (!target) return;
+        var r = target.getBoundingClientRect();
+        var pad = 8;
+        var spot = byId("tourSpotlight");
+        spot.style.left = (r.left - pad) + "px";
+        spot.style.top = (r.top - pad) + "px";
+        spot.style.width = Math.max(0, r.width + pad * 2) + "px";
+        spot.style.height = Math.max(0, r.height + pad * 2) + "px";
+        var card = byId("tourCard");
+        var cw = card.offsetWidth || 320;
+        var ch = card.offsetHeight || 180;
+        var vw = window.innerWidth || 360;
+        var vh = window.innerHeight || 640;
+        var left = Math.max(10, Math.min(r.left + r.width / 2 - cw / 2, vw - cw - 10));
+        var top;
+        if (vw <= 560) {
+          top = Math.max(10, vh - ch - 12);
+          left = Math.max(10, (vw - cw) / 2);
+        } else if (r.bottom + 14 + ch <= vh - 10) {
+          top = r.bottom + 14;
+        } else if (r.top - 14 - ch >= 10) {
+          top = r.top - 14 - ch;
+        } else {
+          top = Math.max(10, vh - ch - 12);
+        }
+        card.style.left = left + "px";
+        card.style.top = top + "px";
+      }
+      function queueReposition() {
+        if (repositionQueued) return;
+        repositionQueued = true;
+        var done = function () { repositionQueued = false; positionTour(); };
+        if (window.requestAnimationFrame) window.requestAnimationFrame(done);
+        else setTimeout(done, 30);
+      }
+      function showStep(i) {
+        var found = findStep(i, 1);
+        if (found === -1) { endTour(true); return; }
+        tourIdx = found;
+        clearSpot();
+        var target = tourSteps[tourIdx].get();
+        try {
+          if (target && target.scrollIntoView) target.scrollIntoView({ block: "center" });
+        } catch (e) {}
+        spotEl = target;
+        spotSavedPointer = target.style.pointerEvents || "";
+        target.style.pointerEvents = "none";
+        byId("tourCount").textContent = "Step " + (tourIdx + 1) + " of " + tourSteps.length;
+        byId("tourTitle").textContent = tourSteps[tourIdx].title;
+        byId("tourText").textContent = tourSteps[tourIdx].text;
+        byId("tourBackBtn").style.visibility = findStep(tourIdx - 1, -1) === -1 ? "hidden" : "visible";
+        byId("tourNextBtn").textContent = findStep(tourIdx + 1, 1) === -1 ? "Done" : "Next";
+        byId("tourVeil").hidden = false;
+        byId("tourSpotlight").hidden = false;
+        byId("tourCard").hidden = false;
+        queueReposition();
+        setTimeout(positionTour, 90);
+      }
+      function endTour(markSeen) {
+        if (markSeen) markTourSeen();
+        tourActive = false;
+        tourIdx = -1;
+        clearSpot();
+        byId("tourVeil").hidden = true;
+        byId("tourSpotlight").hidden = true;
+        byId("tourCard").hidden = true;
+        window.removeEventListener("resize", queueReposition);
+        window.removeEventListener("scroll", queueReposition, true);
+      }
+      function startTour() {
+        if (tourActive) return;
+        if (findStep(0, 1) === -1) { markTourSeen(); return; }
+        tourActive = true;
+        window.addEventListener("resize", queueReposition);
+        window.addEventListener("scroll", queueReposition, true);
+        showStep(0);
+      }
+
+      byId("tourNextBtn").addEventListener("click", function () {
+        if (!tourActive) return;
+        if (findStep(tourIdx + 1, 1) === -1) endTour(true);
+        else showStep(tourIdx + 1);
+      });
+      byId("tourBackBtn").addEventListener("click", function () {
+        if (!tourActive) return;
+        var prev = findStep(tourIdx - 1, -1);
+        if (prev !== -1) showStep(prev);
+      });
+      byId("tourSkipBtn").addEventListener("click", function () { endTour(true); });
+
+      var startBtn = byId("tourStartBtn");
+      if (startBtn) startBtn.addEventListener("click", startTour);
+
+      if (!tourSeen()) {
+        setTimeout(function () { if (!tourActive) startTour(); }, 500);
+      }
+    })();
   </script>
 </body>
 </html>
