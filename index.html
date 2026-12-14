@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✨ Mind Shift: Guided ADHD Brain Dump & Daily Task Organization Tool</title>
+  <title>✦ Mind Shift: Guided ADHD Brain Dump & Daily Task Organization Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #f3e8ff 0%, #fce7f3 30%, #e0f2fe 68%, #ecfdf5 100%);
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-border: rgba(216, 180, 254, 0.58);
-      --text-main: #2e1065;
-      --text-muted: #6b5b95;
-      --accent-purple: #8b5cf6;
-      --accent-pink: #ec4899;
-      --accent-cyan: #06b6d4;
-      --accent-mint: #10b981;
-      --iridescent-grad: linear-gradient(135deg, #8b5cf6 0%, #d946ef 48%, #06b6d4 100%);
-      --soft-opal-grad: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.14), rgba(6, 182, 212, 0.14));
-      --shadow-soft: 0 10px 30px rgba(139, 92, 246, 0.10), 0 2px 8px rgba(236, 72, 153, 0.06);
+      --ink: #4a3f35;
+      --ink-soft: #5d4f43;
+      --muted: #857261;
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-border: rgba(255, 255, 255, 0.7);
+      --glass: rgba(255, 255, 255, 0.78);
+      --holo: linear-gradient(120deg, #f9a8d4 0%, #fdba74 16%, #fde68a 33%, #86efac 50%, #7dd3fc 67%, #c4b5fd 84%, #f0abfc 100%);
+      --holo-soft: linear-gradient(120deg, rgba(249, 168, 212, 0.16), rgba(253, 186, 116, 0.16), rgba(253, 230, 138, 0.16), rgba(134, 239, 172, 0.16), rgba(125, 211, 252, 0.16), rgba(196, 181, 253, 0.16), rgba(240, 171, 252, 0.16));
+      --shadow-soft: 0 12px 34px rgba(176, 132, 196, 0.16), 0 2px 8px rgba(122, 90, 140, 0.07);
       --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --accent: #f0abfc;
+      --accent-soft: rgba(240, 171, 252, 0.13);
     }
 
     * {
@@ -30,40 +32,49 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      color: var(--text-main);
-      line-height: 1.55;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(125deg, #fde8f1 0%, #fdeee0 18%, #fdf6d8 36%, #e2f5e3 52%, #e0f2fe 68%, #ece7fb 84%, #fde8f1 100%);
+      background-size: 300% 300%;
+      animation: auroraFlow 26s ease-in-out infinite alternate;
+      color: var(--ink);
+      line-height: 1.6;
       min-height: 100vh;
       padding: 20px 16px 64px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Pinned fixed sparkle layer so there is zero gap at the top */
+    @keyframes auroraFlow {
+      0% { background-position: 0% 40%; }
+      50% { background-position: 100% 60%; }
+      100% { background-position: 0% 40%; }
+    }
+
+    /* Sparkle layer: static CSS star field + the floating twinkles */
     .sparkles-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M24 15 L25.8 21.2 L32 23 L25.8 24.8 L24 31 L22.2 24.8 L16 23 L22.2 21.2 Z' fill='%23ffffff' fill-opacity='0.55'/%3E%3Cpath d='M118 96 L119.4 100 L123.4 101.4 L119.4 102.8 L118 106.8 L116.6 102.8 L112.6 101.4 L116.6 100 Z' fill='%23ffffff' fill-opacity='0.4'/%3E%3Cpath d='M84 30 L85 32.8 L87.8 33.8 L85 34.8 L84 37.6 L83 34.8 L80.2 33.8 L83 32.8 Z' fill='%23ffd9ec' fill-opacity='0.5'/%3E%3C/svg%3E");
     }
 
     .twinkle {
       position: absolute;
-      color: rgba(168, 85, 247, 0.35);
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 14px rgba(249, 168, 212, 0.45);
       font-size: 1.2rem;
       animation: floatTwinkle 6s ease-in-out infinite;
       user-select: none;
     }
 
     .twinkle:nth-child(1) { top: 8%; left: 12%; }
-    .twinkle:nth-child(2) { top: 14%; left: 88%; color: rgba(236, 72, 153, 0.32); animation-delay: 1.2s; font-size: 1.4rem; }
-    .twinkle:nth-child(3) { top: 38%; left: 6%; color: rgba(6, 182, 212, 0.35); animation-delay: 2.4s; font-size: 1rem; }
-    .twinkle:nth-child(4) { top: 62%; left: 92%; color: rgba(139, 92, 246, 0.3); animation-delay: 0.7s; font-size: 1.5rem; }
-    .twinkle:nth-child(5) { top: 82%; left: 10%; color: rgba(217, 70, 239, 0.28); animation-delay: 3.1s; font-size: 1.25rem; }
-    .twinkle:nth-child(6) { top: 24%; left: 48%; color: rgba(6, 182, 212, 0.25); animation-delay: 4s; font-size: 0.95rem; }
+    .twinkle:nth-child(2) { top: 14%; left: 88%; color: rgba(255, 217, 236, 0.9); animation-delay: 1.2s; font-size: 1.4rem; }
+    .twinkle:nth-child(3) { top: 38%; left: 6%; color: rgba(224, 242, 254, 0.9); animation-delay: 2.4s; font-size: 1rem; }
+    .twinkle:nth-child(4) { top: 62%; left: 92%; color: rgba(255, 255, 255, 0.8); animation-delay: 0.7s; font-size: 1.5rem; }
+    .twinkle:nth-child(5) { top: 82%; left: 10%; color: rgba(254, 243, 199, 0.9); animation-delay: 3.1s; font-size: 1.25rem; }
+    .twinkle:nth-child(6) { top: 24%; left: 48%; color: rgba(224, 242, 254, 0.8); animation-delay: 4s; font-size: 0.95rem; }
 
     @keyframes floatTwinkle {
       0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
@@ -77,8 +88,19 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
+
+    /* Per-section pastel accents, all drawn from the one spectrum */
+    .container > section.card:nth-of-type(1) { --accent: #f272b6; --accent-soft: rgba(242, 114, 182, 0.12); }
+    .container > section.card:nth-of-type(2) { --accent: #e58fd0; --accent-soft: rgba(229, 143, 208, 0.13); }
+    .container > section.card:nth-of-type(3) { --accent: #eda93a; --accent-soft: rgba(237, 169, 58, 0.14); }
+    .container > section.card:nth-of-type(4) { --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, 0.13); }
+    .container > section.card:nth-of-type(5) { --accent: #f49e6a; --accent-soft: rgba(244, 158, 106, 0.14); }
+    .container > section.card:nth-of-type(6) { --accent: #5cb87f; --accent-soft: rgba(92, 184, 127, 0.13); }
+    .container > section.card:nth-of-type(7) { --accent: #b07fe8; --accent-soft: rgba(176, 127, 232, 0.13); }
+    .two-col > section.card:nth-of-type(1) { --accent: #4fb286; --accent-soft: rgba(79, 178, 134, 0.13); }
+    .two-col > section.card:nth-of-type(2) { --accent: #56b8e6; --accent-soft: rgba(86, 184, 230, 0.13); }
 
     /* Header */
     header {
@@ -94,28 +116,29 @@
     }
 
     h1.app-title {
+      font-family: "DM Serif Display", "Nunito", serif;
       display: inline-flex;
       align-items: baseline;
       gap: 0;
       white-space: nowrap;
       line-height: 1.15;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 400;
+      letter-spacing: 0;
     }
 
     .title-main {
       font-size: clamp(1.25rem, 3.1vw, 2.05rem);
-      background: var(--iridescent-grad);
+      background: var(--holo);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: drop-shadow(0 2px 10px rgba(168, 85, 247, 0.18));
+      filter: drop-shadow(0 2px 10px rgba(240, 171, 252, 0.35));
     }
 
     .title-sub {
       font-size: clamp(0.76rem, 1.88vw, 1.25rem);
-      color: #4c1d95;
-      font-weight: 700;
+      color: #6f6156;
+      font-weight: 500;
     }
 
     .header-subrow {
@@ -134,8 +157,8 @@
 
     .subtitle {
       font-size: 0.95rem;
-      color: var(--text-muted);
-      font-weight: 500;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .save-status-pill {
@@ -145,17 +168,17 @@
       width: fit-content;
       font-size: 0.76rem;
       font-weight: 700;
-      color: #065f46;
-      background: rgba(236, 253, 245, 0.92);
-      border: 1px solid rgba(110, 231, 183, 0.85);
+      color: #2f6b4f;
+      background: rgba(220, 252, 231, 0.8);
+      border: 1px solid rgba(134, 239, 172, 0.7);
       border-radius: 999px;
       padding: 3px 10px;
     }
 
     .save-status-pill.warning {
-      color: #92400e;
-      background: rgba(254, 243, 199, 0.95);
-      border-color: rgba(251, 191, 36, 0.85);
+      color: #8a5a12;
+      background: rgba(254, 243, 199, 0.9);
+      border-color: rgba(253, 224, 130, 0.85);
     }
 
     .header-controls {
@@ -174,16 +197,16 @@
     .sound-label {
       font-size: 0.72rem;
       font-weight: 700;
-      color: #6d28d9;
+      color: #a05a8a;
       padding-left: 2px;
     }
 
     select, input[type="text"], textarea {
       font-family: inherit;
       font-size: 0.93rem;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(192, 132, 252, 0.55);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(196, 181, 253, 0.6);
       border-radius: var(--radius-sm);
       padding: 8px 12px;
       outline: none;
@@ -191,8 +214,13 @@
     }
 
     select:focus, input[type="text"]:focus, textarea:focus {
-      border-color: var(--accent-purple);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+      border-color: #d8b4fe;
+      box-shadow: 0 0 0 3px rgba(240, 171, 252, 0.28);
+    }
+
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(217, 150, 230, 0.7);
+      outline-offset: 2px;
     }
 
     button {
@@ -200,10 +228,10 @@
       font-size: 0.88rem;
       font-weight: 700;
       border: none;
-      border-radius: var(--radius-sm);
-      padding: 8px 14px;
+      border-radius: 999px;
+      padding: 8px 16px;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -221,31 +249,34 @@
     }
 
     .btn-primary {
-      background: var(--iridescent-grad);
+      background: var(--holo);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.28);
+      text-shadow: 0 1px 2px rgba(120, 60, 120, 0.25);
+      box-shadow: 0 6px 18px rgba(217, 140, 200, 0.35);
     }
 
     .btn-primary:hover:not(:disabled) {
-      box-shadow: 0 6px 18px rgba(217, 70, 239, 0.36);
-      filter: brightness(1.04);
+      box-shadow: 0 8px 22px rgba(217, 140, 200, 0.45);
+      filter: brightness(1.05);
     }
 
     .btn-soft {
-      background: rgba(255, 255, 255, 0.94);
-      color: #5b21b6;
-      border: 1.5px solid rgba(192, 132, 252, 0.5);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(150, 110, 170, 0.08);
     }
 
     .btn-soft:hover:not(:disabled) {
-      background: #faf5ff;
-      border-color: var(--accent-purple);
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(196, 181, 253, 0.8);
     }
 
     .btn-mint {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
+      background: linear-gradient(120deg, #7fe0b2 0%, #7ccdf0 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      text-shadow: 0 1px 2px rgba(40, 90, 80, 0.25);
+      box-shadow: 0 6px 16px rgba(110, 200, 170, 0.35);
     }
 
     .btn-mint:hover:not(:disabled) {
@@ -253,20 +284,22 @@
     }
 
     .btn-danger-soft {
-      background: rgba(254, 226, 226, 0.88);
-      color: #b91c1c;
-      border: 1px solid rgba(252, 165, 165, 0.65);
+      background: rgba(255, 228, 230, 0.75);
+      color: #b04a5a;
+      border: 1px solid rgba(253, 164, 175, 0.7);
     }
 
     .btn-danger-soft:hover:not(:disabled) {
-      background: #fee2e2;
+      background: rgba(255, 228, 230, 0.95);
     }
 
     /* Backup Drawer */
     .backup-drawer {
       display: none;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: var(--card-bg);
+      backdrop-filter: blur(16px) saturate(1.6);
+      -webkit-backdrop-filter: blur(16px) saturate(1.6);
+      border: 1px solid var(--card-border);
       border-radius: var(--radius-md);
       padding: 14px 16px;
       box-shadow: var(--shadow-soft);
@@ -279,14 +312,15 @@
     }
 
     .backup-drawer-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #4c1d95;
+      font-family: "DM Serif Display", "Nunito", serif;
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--ink);
     }
 
     .backup-drawer-desc {
       font-size: 0.82rem;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .backup-textarea {
@@ -307,17 +341,17 @@
     .backup-msg {
       font-size: 0.8rem;
       font-weight: 700;
-      color: #047857;
+      color: #35855e;
     }
 
     /* Cards */
     .card {
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--card-border);
+      backdrop-filter: blur(16px) saturate(1.6);
+      -webkit-backdrop-filter: blur(16px) saturate(1.6);
+      border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow-soft);
     }
 
@@ -331,26 +365,34 @@
     }
 
     .card-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #3b0764;
+      font-family: "DM Serif Display", "Nunito", serif;
+      font-size: 1.18rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
+    .card-title::before {
+      content: "✦";
+      color: var(--accent);
+      font-size: 0.95em;
+    }
+
     .helper-guide {
-      background: var(--soft-opal-grad);
-      border-left: 3.5px solid #a855f7;
+      background: var(--accent-soft);
+      border-left: 3.5px solid var(--accent);
       border-radius: 10px;
       padding: 9px 13px;
       font-size: 0.86rem;
-      color: #4c1d95;
+      color: var(--ink-soft);
       margin-bottom: 14px;
     }
 
     .helper-guide strong {
-      color: #6b21a8;
+      color: #8a4b7d;
     }
 
     /* 1. Brain Dump */
@@ -378,9 +420,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(216, 180, 254, 0.6);
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--radius-sm);
+      box-shadow: 0 2px 8px rgba(150, 110, 170, 0.07);
       padding: 9px 12px;
     }
 
@@ -388,7 +431,7 @@
       flex: 1;
       min-width: 150px;
       font-size: 0.94rem;
-      font-weight: 500;
+      font-weight: 600;
       word-break: break-word;
     }
 
@@ -400,15 +443,15 @@
     }
 
     .mini-btn {
-      padding: 5px 9px;
+      padding: 5px 11px;
       font-size: 0.78rem;
-      border-radius: 8px;
+      border-radius: 999px;
     }
 
     /* Universal Drag & Drop Reordering Styles */
     .drag-handle {
       cursor: grab;
-      color: #8b5cf6;
+      color: #bb7fb5;
       font-weight: 900;
       font-size: 0.95rem;
       line-height: 1;
@@ -423,7 +466,7 @@
 
     .drag-handle:hover {
       opacity: 1;
-      background: rgba(139, 92, 246, 0.12);
+      background: rgba(240, 171, 252, 0.18);
     }
 
     .drag-handle:active {
@@ -440,28 +483,29 @@
     }
 
     [data-reorder-item].drag-over-top {
-      box-shadow: 0 -3px 0 0 #a855f7;
+      box-shadow: 0 -3px 0 0 #dd8fd0;
     }
 
     [data-reorder-item].drag-over-bottom {
-      box-shadow: 0 3px 0 0 #a855f7;
+      box-shadow: 0 3px 0 0 #dd8fd0;
     }
 
     /* Two-column balanced row */
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
+      gap: 22px;
       align-items: start;
     }
 
     /* 2. Rule of One */
     .north-star-box {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(236, 72, 153, 0.12), rgba(6, 182, 212, 0.12));
-      border: 2px solid rgba(168, 85, 247, 0.5);
+      background: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)) padding-box, var(--holo) border-box;
+      border: 2px solid transparent;
       border-radius: var(--radius-md);
       padding: 16px;
       text-align: center;
+      box-shadow: 0 8px 24px rgba(229, 143, 208, 0.22);
     }
 
     .north-star-label {
@@ -469,21 +513,22 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-weight: 800;
-      color: #7e22ce;
+      color: #b0619e;
       margin-bottom: 6px;
     }
 
     .north-star-text {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #2e1065;
+      font-family: "DM Serif Display", "Nunito", serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ink);
       margin-bottom: 12px;
       word-break: break-word;
     }
 
     .first-step-box {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px dashed rgba(168, 85, 247, 0.55);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px dashed rgba(240, 171, 252, 0.7);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       margin: 0 auto 12px;
@@ -494,7 +539,7 @@
       display: block;
       font-size: 0.78rem;
       font-weight: 800;
-      color: #6d28d9;
+      color: #a05a8a;
       margin-bottom: 6px;
     }
 
@@ -518,9 +563,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(167, 243, 208, 0.95);
+      background: var(--glass);
+      border: 1px solid rgba(134, 239, 172, 0.75);
       border-radius: var(--radius-sm);
+      box-shadow: 0 2px 8px rgba(150, 110, 170, 0.07);
       padding: 8px 11px;
     }
 
@@ -531,16 +577,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(216, 180, 254, 0.68);
+      background: var(--glass);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--radius-sm);
+      box-shadow: 0 2px 8px rgba(150, 110, 170, 0.07);
       padding: 8px 11px;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .anchor-item.is-done {
-      background: linear-gradient(135deg, rgba(209, 250, 229, 0.9), rgba(207, 250, 254, 0.9));
-      border-color: #10b981;
+      background: linear-gradient(120deg, rgba(187, 247, 208, 0.75), rgba(186, 230, 253, 0.75));
+      border-color: rgba(110, 231, 183, 0.8);
     }
 
     .anchor-main {
@@ -557,7 +604,7 @@
       width: 22px;
       height: 22px;
       border-radius: 7px;
-      border: 2px solid #a855f7;
+      border: 2px solid #d8a4e0;
       background: #ffffff;
       color: #ffffff;
       font-size: 0.82rem;
@@ -571,22 +618,22 @@
     }
 
     .anchor-check.checked {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      border-color: #059669;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.28);
+      background: linear-gradient(120deg, #5ec98f, #5bb8dd);
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(110, 200, 170, 0.3);
     }
 
     .anchor-text {
       font-size: 0.93rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--ink);
       word-break: break-word;
       transition: color 0.18s ease;
     }
 
     .anchor-text.done {
       text-decoration: line-through;
-      color: #065f46;
+      color: #4c7a5e;
       opacity: 0.85;
     }
 
@@ -598,9 +645,9 @@
     }
 
     .care-chip {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(216, 180, 254, 0.65);
-      color: #4c1d95;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid rgba(196, 181, 253, 0.5);
+      color: var(--ink);
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.85rem;
@@ -608,21 +655,21 @@
     }
 
     .care-chip.done {
-      background: linear-gradient(135deg, #d1fae5, #cffafe);
-      border-color: #10b981;
-      color: #065f46;
+      background: linear-gradient(120deg, rgba(187, 247, 208, 0.9), rgba(186, 230, 253, 0.9));
+      border-color: rgba(110, 231, 183, 0.85);
+      color: #2f6b4f;
       text-decoration: line-through;
     }
 
     /* 7. Gentle Unsticking Prompt */
     .prompt-box {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(192, 132, 252, 0.6);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid rgba(196, 181, 253, 0.55);
       border-radius: var(--radius-md);
       padding: 14px 16px;
       font-size: 0.98rem;
       font-weight: 600;
-      color: #3b0764;
+      color: var(--ink);
       margin-bottom: 10px;
     }
 
@@ -640,7 +687,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--iridescent-grad);
+      background: var(--holo);
       color: #fff;
       font-size: 0.76rem;
       font-weight: 800;
@@ -661,13 +708,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: linear-gradient(135deg, rgba(236, 253, 245, 0.96), rgba(240, 249, 255, 0.96));
-      border: 1px solid rgba(110, 231, 183, 0.78);
+      background: linear-gradient(120deg, rgba(220, 252, 231, 0.6), rgba(224, 242, 254, 0.6));
+      border: 1px solid rgba(134, 239, 172, 0.55);
       border-radius: var(--radius-sm);
       padding: 8px 12px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #065f46;
+      color: #38604a;
     }
 
     .win-text {
@@ -684,8 +731,8 @@
 
     .win-time {
       font-size: 0.76rem;
-      color: #047857;
-      font-weight: 500;
+      color: #5f8a72;
+      font-weight: 600;
       white-space: nowrap;
       margin-right: 2px;
     }
@@ -702,7 +749,7 @@
     .wheel-controls label {
       font-weight: 700;
       font-size: 0.92rem;
-      color: #4c1d95;
+      color: var(--ink);
     }
 
     .wheel-layout {
@@ -723,6 +770,21 @@
       justify-content: center;
     }
 
+    /* Static gloss shine over the spinning disc (does not rotate with it) */
+    .wheel-stage::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 332px;
+      height: 332px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 62%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
     .wheel-pointer {
       position: absolute;
       top: -12px;
@@ -732,8 +794,8 @@
       height: 0;
       border-left: 15px solid transparent;
       border-right: 15px solid transparent;
-      border-top: 28px solid #db2777;
-      filter: drop-shadow(0 3px 6px rgba(219, 39, 119, 0.45));
+      border-top: 28px solid #f472b6;
+      filter: drop-shadow(0 3px 6px rgba(244, 114, 182, 0.45));
       z-index: 6;
       transition: transform 0.08s ease;
     }
@@ -746,7 +808,7 @@
       width: 332px;
       height: 332px;
       border-radius: 50%;
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25), 0 0 0 6px rgba(255, 255, 255, 0.92), 0 0 0 9px rgba(192, 132, 252, 0.45);
+      box-shadow: 0 14px 34px rgba(176, 132, 196, 0.3), 0 0 0 6px rgba(255, 255, 255, 0.92), 0 0 0 9px rgba(196, 181, 253, 0.45), 0 0 26px rgba(249, 168, 212, 0.35);
       transition: transform 4.2s cubic-bezier(0.15, 0.88, 0.22, 1);
       will-change: transform;
     }
@@ -758,18 +820,34 @@
       border-radius: 50%;
     }
 
+    /* Wheel slice colors: CSS overrides the JS-set fill presentation attributes,
+       remapping the pastel slice palette into the shared spectrum order.
+       Same 8 slices, same labels — only the rendered hues change. */
+    #wheelSvg path[fill="#f3e8ff"] { fill: #f0abfc; }
+    #wheelSvg path[fill="#fce7f3"] { fill: #f9a8d4; }
+    #wheelSvg path[fill="#e0f2fe"] { fill: #7dd3fc; }
+    #wheelSvg path[fill="#dcfce7"] { fill: #86efac; }
+    #wheelSvg path[fill="#fae8ff"] { fill: #fda4af; }
+    #wheelSvg path[fill="#ede9fe"] { fill: #c4b5fd; }
+    #wheelSvg path[fill="#ffe4e6"] { fill: #fdba74; }
+    #wheelSvg path[fill="#cffafe"] { fill: #fde68a; }
+    #wheelSvg path { stroke: rgba(255, 255, 255, 0.95); }
+    #wheelSvg text { fill: #4a3f35; }
+
     .wheel-hub-btn {
       position: absolute;
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      background: var(--iridescent-grad);
+      background: var(--holo);
       color: #ffffff;
-      font-weight: 900;
+      text-shadow: 0 1px 2px rgba(120, 60, 120, 0.3);
+      font-weight: 400;
+      font-family: "DM Serif Display", "Nunito", serif;
       font-size: 0.92rem;
       letter-spacing: 0.04em;
       border: 4px solid #ffffff;
-      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.42);
+      box-shadow: 0 6px 18px rgba(217, 140, 200, 0.42);
       z-index: 5;
       cursor: pointer;
     }
@@ -782,12 +860,14 @@
       flex: 1;
       min-width: 260px;
       max-width: 440px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(192, 132, 252, 0.65);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px) saturate(1.5);
+      -webkit-backdrop-filter: blur(12px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: var(--radius-md);
       padding: 18px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.1);
+      box-shadow: 0 6px 20px rgba(176, 132, 196, 0.12);
     }
 
     .wheel-badge {
@@ -798,15 +878,16 @@
       letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--soft-opal-grad);
-      color: #6d28d9;
+      background: var(--holo-soft);
+      color: #9d4d8a;
       margin-bottom: 8px;
     }
 
     .wheel-task-text {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #2e1065;
+      font-family: "DM Serif Display", "Nunito", serif;
+      font-size: 1.12rem;
+      font-weight: 400;
+      color: var(--ink);
       margin-bottom: 14px;
       min-height: 48px;
       display: flex;
@@ -839,7 +920,7 @@
 
     .empty-note {
       font-size: 0.86rem;
-      color: var(--text-muted);
+      color: var(--muted);
       font-style: italic;
     }
 
@@ -852,9 +933,22 @@
         width: 300px;
         height: 300px;
       }
+      .wheel-stage::after {
+        width: 292px;
+        height: 292px;
+      }
       .wheel-disc {
         width: 292px;
         height: 292px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        animation: none;
+      }
+      .twinkle {
+        animation: none;
       }
     }
   </style>
@@ -874,7 +968,7 @@
     <header>
       <div class="title-row">
         <h1 class="app-title">
-          <span class="title-main">✨ Mind Shift</span><span class="title-sub">: Guided ADHD Brain Dump &amp; Daily Task Organization Tool</span>
+          <span class="title-main">✦ Mind Shift</span><span class="title-sub">: Guided ADHD Brain Dump &amp; Daily Task Organization Tool</span>
         </h1>
       </div>
 
@@ -903,7 +997,7 @@
 
       <!-- Portable Backup / Restore Drawer -->
       <div class="backup-drawer" id="backupDrawer">
-        <div class="backup-drawer-title">📋 Portable Save Code (Extra Safety Net)</div>
+        <div class="backup-drawer-title">Portable Save Code (Extra Safety Net)</div>
         <div class="backup-drawer-desc">
           Your progress automatically mirrors across browser storage, IndexedDB, and tab memory so closing or discarding tabs won't wipe your goals, daily anchors, or parked tasks. You can also copy this code anytime to back up or transfer across devices:
         </div>
@@ -920,7 +1014,7 @@
     <!-- 1. BRAIN DUMP -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🧠 1. Brain Dump (Empty Your Mind)</h2>
+        <h2 class="card-title">Brain Dump — Empty Your Mind</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Type every floating thought, chore, or worry out of your head without organizing yet—drag or use <strong>↑ / ↓</strong> to reorder, then sort each item into <em>Focus</em>, <em>5-Min Win</em>, or <em>Park</em>.
@@ -935,7 +1029,7 @@
     <!-- 2. THE RULE OF ONE (TOP PRIORITY FOR TODAY) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🎯 2. The Rule of One (Top Priority for Today)</h2>
+        <h2 class="card-title">The Rule of One — Top Priority for Today</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Keep <em>only one</em> main task here at a time so your brain isn't paralyzed by ten competing priorities.
@@ -951,7 +1045,7 @@
     <!-- 3. 5-MIN DOPAMINE WINS -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">⚡ 3. 5-Min Dopamine Wins</h2>
+        <h2 class="card-title">5-Min Dopamine Wins</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Keep 2–3 tiny, fast tasks here to build momentum before tackling anything heavier—drag or use <strong>↑ / ↓</strong> to arrange your order.
@@ -966,7 +1060,7 @@
     <!-- 4. PARKED IDEAS (SAVE FOR LATER) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🅿️ 4. Parked Ideas (Save for Later)</h2>
+        <h2 class="card-title">Parked Ideas — Save for Later</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Safely park non-urgent ideas here—they stay saved across tabs, browser restarts, and <em>Fresh Day Reset</em> until you focus them, send them back to Dump (<strong>🧠 Dump</strong>) to categorize, check them off, or delete them!
@@ -979,7 +1073,7 @@
       <!-- 5. DAILY ANCHORS (REPEATING HABITS) -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">🔁 5. Daily Anchors (Repeating Habits)</h2>
+          <h2 class="card-title">Daily Anchors — Repeating Habits</h2>
         </div>
         <div class="helper-guide">
           <strong>What to do here:</strong> Check off repeating daily routines so you never wonder <em>"Did I already do that today?"</em> Checked items stay crossed off until you press <strong>Fresh Day Reset</strong>. Add, remove, or reorder with drag-and-drop or <strong>↑ / ↓</strong> anytime!
@@ -994,7 +1088,7 @@
       <!-- 6. BONUS POINTS (BASIC NEEDS) -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">🌿 6. Bonus Points (Basic Needs)</h2>
+          <h2 class="card-title">Bonus Points — Basic Needs</h2>
         </div>
         <div class="helper-guide">
           <strong>What to do here:</strong> Executive dysfunction is often thirst, hunger, or sensory overload in disguise. Tap any chip you've done for an instant sparkle boost!
@@ -1006,7 +1100,7 @@
     <!-- 7. GENTLE UNSTICKING PROMPT -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">✨ 7. Gentle Unsticking Prompt</h2>
+        <h2 class="card-title">Gentle Unsticking Prompt</h2>
         <button type="button" class="btn-soft mini-btn" id="shufflePromptBtn">Shuffle Prompt ↻</button>
       </div>
       <div class="helper-guide">
@@ -1019,7 +1113,7 @@
     <!-- 8. REVERSE TO-DO LIST (TODAY'S WINS) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🏆 8. Reverse To-Do List (Today's Wins)</h2>
+        <h2 class="card-title">Reverse To-Do List — Today's Wins</h2>
         <button type="button" class="btn-danger-soft mini-btn" id="clearAllWinsBtn">🗑️ Clear All</button>
       </div>
       <div class="helper-guide">
@@ -1035,7 +1129,7 @@
     <!-- EXTRA BONUS: SMALL-WIN PRIZE WHEEL -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">🎡 Extra Bonus: Small-Win Prize Wheel!</h2>
+        <h2 class="card-title">Extra Bonus — Small-Win Prize Wheel</h2>
       </div>
       <div class="helper-guide">
         <strong>What to do here:</strong> Want an easy dopamine win without deciding what to do? Pick a category and tap <strong>SPIN!</strong> in the center of the wheel—then click <strong>✅ Did It!</strong> to log it straight into Today's Wins.
