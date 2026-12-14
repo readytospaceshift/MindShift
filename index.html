@@ -354,6 +354,15 @@
       text-shadow: 0 1px 2px rgba(90, 70, 160, 0.3);
     }
 
+    /* Spin Again wears a warm peach-to-pink sunset: warm hues invite another
+       spin, and the warmth contrasts Did It's cool mint so the two actions
+       read instantly (warm = play again, cool green = done and logged) */
+    #wheelRespinBtn {
+      background: linear-gradient(120deg, #ffc9ae, #f9a8d4);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(170, 80, 110, 0.3);
+    }
+
     .btn-mint {
       background: var(--mint);
       color: #ffffff;
@@ -913,17 +922,18 @@
       border-radius: 50%;
     }
 
-    /* Wheel slice colors: CSS overrides the JS-set fill presentation attributes,
-       remapping the pastel slice palette into the shared spectrum order.
-       Same 8 slices, same labels — only the rendered hues change. */
-    #wheelSvg path[fill="#f3e8ff"] { fill: #f5c6fa; }
-    #wheelSvg path[fill="#fce7f3"] { fill: #fbc2e0; }
-    #wheelSvg path[fill="#e0f2fe"] { fill: #a8dcf7; }
-    #wheelSvg path[fill="#dcfce7"] { fill: #b0efc6; }
-    #wheelSvg path[fill="#fae8ff"] { fill: #fec3cb; }
-    #wheelSvg path[fill="#ede9fe"] { fill: #d6c9fc; }
-    #wheelSvg path[fill="#ffe4e6"] { fill: #fecfa3; }
-    #wheelSvg path[fill="#cffafe"] { fill: #fbe9a7; }
+    /* Wheel slice colors: CSS overrides the JS-set fill presentation attributes.
+       Each slice now wears a two-stop gradient built from the app's own button
+       gradient families, so the wheel has depth instead of flat color.
+       Same 8 slices, same labels — only the rendered fills change. */
+    #wheelSvg path[fill="#f3e8ff"] { fill: url(#wheelG1); }
+    #wheelSvg path[fill="#fce7f3"] { fill: url(#wheelG2); }
+    #wheelSvg path[fill="#e0f2fe"] { fill: url(#wheelG3); }
+    #wheelSvg path[fill="#dcfce7"] { fill: url(#wheelG4); }
+    #wheelSvg path[fill="#fae8ff"] { fill: url(#wheelG5); }
+    #wheelSvg path[fill="#ede9fe"] { fill: url(#wheelG6); }
+    #wheelSvg path[fill="#ffe4e6"] { fill: url(#wheelG7); }
+    #wheelSvg path[fill="#cffafe"] { fill: url(#wheelG8); }
     #wheelSvg path { stroke: rgba(255, 255, 255, 0.95); }
     #wheelSvg text { fill: #4a3f35; }
 
@@ -1047,6 +1057,35 @@
   </style>
 </head>
 <body>
+  <!-- Shared SVG gradient defs for the prize wheel slices -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="wheelG1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fadffa" /><stop offset="1" stop-color="#efa9f7" />
+      </linearGradient>
+      <linearGradient id="wheelG2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fde0ee" /><stop offset="1" stop-color="#f9a8d4" />
+      </linearGradient>
+      <linearGradient id="wheelG3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d3f0fd" /><stop offset="1" stop-color="#7cc4fa" />
+      </linearGradient>
+      <linearGradient id="wheelG4" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d2f7df" /><stop offset="1" stop-color="#7ed492" />
+      </linearGradient>
+      <linearGradient id="wheelG5" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe3e7" /><stop offset="1" stop-color="#fda4af" />
+      </linearGradient>
+      <linearGradient id="wheelG6" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eae4fe" /><stop offset="1" stop-color="#b79ffa" />
+      </linearGradient>
+      <linearGradient id="wheelG7" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe9cb" /><stop offset="1" stop-color="#ffb877" />
+      </linearGradient>
+      <linearGradient id="wheelG8" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fdf3c4" /><stop offset="1" stop-color="#fbd970" />
+      </linearGradient>
+    </defs>
+  </svg>
   <div class="sparkles-layer" aria-hidden="true">
     <span class="twinkle">✦</span>
     <span class="twinkle">✧</span>
