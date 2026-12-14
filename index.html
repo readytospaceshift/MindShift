@@ -347,6 +347,13 @@
       text-shadow: 0 1px 2px rgba(90, 70, 160, 0.3);
     }
 
+    /* Park for Later (Rule of One) matches the Park sort button exactly */
+    #parkNorthStarBtn {
+      background: linear-gradient(120deg, #c9b3fa, #a8cdf5);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(90, 70, 160, 0.3);
+    }
+
     .btn-mint {
       background: var(--mint);
       color: #ffffff;
@@ -748,14 +755,15 @@
 
     /* 7. Gentle Unsticking Prompt */
     .prompt-box {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1.5px solid rgba(196, 181, 253, 0.55);
+      background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) padding-box, var(--holo) border-box;
+      border: 2px solid transparent;
       border-radius: var(--radius-md);
       padding: 14px 16px;
       font-size: 0.98rem;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 10px;
+      box-shadow: 0 8px 24px rgba(229, 143, 208, 0.22);
     }
 
     .prompt-reply {
