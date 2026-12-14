@@ -728,19 +728,29 @@
     }
 
     .anchor-check.checked {
-      background: linear-gradient(120deg, #93e2b3, #57bd8f);
+      background: linear-gradient(120deg, #7ed492, #2fae72);
       border-color: transparent;
-      box-shadow: 0 2px 8px rgba(80, 180, 130, 0.35);
+      box-shadow: 0 2px 8px rgba(47, 174, 114, 0.4);
     }
 
     /* Done buttons wear emerald green: green is the universal "complete" signal,
        analogous to the app's mint family but deeper, so it reads as the end state
-       and no longer blends into Park's purple-blue */
+       and no longer blends into Park's purple-blue. The treatment is richer now —
+       a glossy sheen across the top, a deeper gradient and glow, and a springy
+       press bounce — because Done is the dopamine tap that fires the fanfare */
     button[data-action="done"],
     button[data-qaction="done"],
     button[data-paction="done"] {
-      background: linear-gradient(120deg, #93e2b3 0%, #57bd8f 100%);
-      box-shadow: 0 4px 12px rgba(80, 180, 130, 0.35);
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(120deg, #7ed492 0%, #2fae72 100%);
+      box-shadow: 0 5px 16px rgba(47, 174, 114, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button[data-action="done"]:active,
+    button[data-qaction="done"]:active,
+    button[data-paction="done"]:active {
+      transform: scale(1.14);
+      box-shadow: 0 7px 20px rgba(47, 174, 114, 0.55);
     }
 
     .anchor-text {
