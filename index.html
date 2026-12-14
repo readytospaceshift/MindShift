@@ -6,7 +6,7 @@
   <title>✦ Mind Shift: Guided ADHD Brain Dump & Daily Task Organization Tool</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ink: #4a3f35;
@@ -165,11 +165,11 @@
     }
 
     .subtitle {
-      font-family: "DM Serif Display", "Nunito", serif;
+      font-family: "Cormorant Garamond", "Nunito", serif;
       font-style: italic;
-      font-size: 1.28rem;
+      font-size: 1.3rem;
       color: var(--muted);
-      font-weight: 400;
+      font-weight: 500;
     }
 
     .save-status-pill {
@@ -281,6 +281,32 @@
     .btn-soft:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.94);
       border-color: rgba(196, 181, 253, 0.8);
+    }
+
+    /* Header controls: quiet pastel rainbow, a touch smaller so they don't shout */
+    .header-controls .btn-soft,
+    .header-controls .btn-danger-soft,
+    #fanfareSelect {
+      font-size: 0.84rem;
+      padding: 8px 14px;
+    }
+
+    #fanfareSelect {
+      background: linear-gradient(120deg, #fadce8, #fdeef4);
+    }
+
+    #muteToggleBtn {
+      background: linear-gradient(120deg, #fdeeda, #fdf6e3);
+    }
+
+    #backupToggleBtn {
+      background: linear-gradient(120deg, #e2f4e4, #eefaf0);
+    }
+
+    #freshDayBtn {
+      background: linear-gradient(120deg, #d9ecfc, #eaf5fe);
+      color: #4a6a8a;
+      border-color: rgba(255, 255, 255, 0.85);
     }
 
     .btn-mint {
