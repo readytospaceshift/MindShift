@@ -319,7 +319,9 @@
     }
 
     .card-wins #quickWinForm .btn-soft {
-      background: linear-gradient(120deg, #fdeeda, #fbeec2);
+      background: linear-gradient(120deg, #ffdfba, #ffc9ae);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(170, 100, 50, 0.3);
     }
 
     .card-parked {
@@ -327,7 +329,22 @@
     }
 
     .card-parked #parkedForm .btn-soft {
-      background: linear-gradient(120deg, #e6dcfc, #d3e7fd);
+      background: linear-gradient(120deg, #cdbcf8, #aecdf7);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(90, 70, 160, 0.3);
+    }
+
+    /* Sort buttons wear the colors of the sections they send to */
+    button[data-action="quick"] {
+      background: linear-gradient(120deg, #ffd9ae, #ffc4a8);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(170, 100, 50, 0.3);
+    }
+
+    button[data-action="park"] {
+      background: linear-gradient(120deg, #c9b3fa, #a8cdf5);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(90, 70, 160, 0.3);
     }
 
     .btn-mint {
