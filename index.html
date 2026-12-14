@@ -171,7 +171,23 @@
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
       background: none;
-      filter: blur(13px);
+      filter: blur(9px);
+      opacity: 0.85;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Second, wider halo layer so the glow visibly radiates off the letters
+       (Carey: the single soft layer was too faint to stand out, Dec 14) */
+    .title-main::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      background: none;
+      filter: blur(22px);
       opacity: 0.55;
       pointer-events: none;
       white-space: nowrap;
