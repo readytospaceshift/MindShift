@@ -526,6 +526,13 @@
       text-shadow: 0 1px 2px rgba(150, 90, 140, 0.35);
     }
 
+    /* The wheel's category picker wears the section's lavender-to-sky —
+       dark text stays, like the fanfare picker, so it reads easily */
+    #wheelCategorySelect {
+      background: linear-gradient(120deg, #ddd0ff, #bfe3f8);
+      font-weight: 600;
+    }
+
     /* The wins-list Dump button sends an entry back to Brain Dump, so it
        wears Brain Dump's pink family instead of plain white */
     button[data-waction="undump"] {
