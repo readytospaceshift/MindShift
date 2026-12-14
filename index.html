@@ -65,24 +65,32 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M24 13 L26.4 20.6 L34 23 L26.4 25.4 L24 33 L21.6 25.4 L14 23 L21.6 20.6 Z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M118 94 L120 99.4 L125.4 101.4 L120 103.4 L118 108.8 L116 103.4 L110.6 101.4 L116 99.4 Z' fill='%23ffffff' fill-opacity='0.75'/%3E%3Cpath d='M84 28 L85.6 32.4 L90 34 L85.6 35.6 L84 40 L82.4 35.6 L78 34 L82.4 32.4 Z' fill='%23ffd9ec' fill-opacity='0.85'/%3E%3Cpath d='M52 128 L53 131.4 L56.4 132.4 L53 133.4 L52 136.8 L51 133.4 L47.6 132.4 L51 131.4 Z' fill='%23d9f2ff' fill-opacity='0.7'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f9a8d4'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ee7b7'/%3E%3Cstop offset='1' stop-color='%237dd3fc'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fdba74'/%3E%3Cstop offset='1' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='g4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fde68a'/%3E%3Cstop offset='1' stop-color='%23fdba74'/%3E%3C/linearGradient%3E%3ClinearGradient id='g5' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c4b5fd'/%3E%3Cstop offset='1' stop-color='%237dd3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 13 L26.4 20.6 L34 23 L26.4 25.4 L24 33 L21.6 25.4 L14 23 L21.6 20.6 Z' fill='url(%23g3)' fill-opacity='0.9'/%3E%3Cpath d='M118 94 L120 99.4 L125.4 101.4 L120 103.4 L118 108.8 L116 103.4 L110.6 101.4 L116 99.4 Z' fill='url(%23g2)' fill-opacity='0.8'/%3E%3Cpath d='M84 28 L85.6 32.4 L90 34 L85.6 35.6 L84 40 L82.4 35.6 L78 34 L82.4 32.4 Z' fill='url(%23g1)' fill-opacity='0.85'/%3E%3Cpath d='M52 128 L53 131.4 L56.4 132.4 L53 133.4 L52 136.8 L51 133.4 L47.6 132.4 L51 131.4 Z' fill='url(%23g5)' fill-opacity='0.75'/%3E%3Cpath d='M140 25 L140.9 28.1 L144 29 L140.9 29.9 L140 33 L139.1 29.9 L136 29 L139.1 28.1 Z' fill='url(%23g4)' fill-opacity='0.8'/%3E%3Cpath d='M30 82 L30.9 85.1 L34 86 L30.9 86.9 L30 90 L29.1 86.9 L26 86 L29.1 85.1 Z' fill='url(%23g1)' fill-opacity='0.65'/%3E%3Cg transform='translate(97 122) scale(0.55)'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z' fill='url(%23g4)' fill-opacity='0.85'/%3E%3C/g%3E%3C/svg%3E");
     }
 
+    /* Floating twinkles wear pastel two-stop gradients (gradient-clipped text
+       with a soft drop-shadow glow in place of text-shadow) */
     .twinkle {
       position: absolute;
-      color: #ffffff;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 20px rgba(249, 168, 212, 0.75), 0 0 30px rgba(196, 181, 253, 0.5);
+      background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 6px rgba(249, 168, 212, 0.45));
       font-size: 1.45rem;
       animation: floatTwinkle 6s ease-in-out infinite;
       user-select: none;
     }
 
     .twinkle:nth-child(1) { top: 8%; left: 12%; }
-    .twinkle:nth-child(2) { top: 14%; left: 88%; color: rgba(255, 217, 236, 0.9); animation-delay: 1.2s; font-size: 1.4rem; }
-    .twinkle:nth-child(3) { top: 38%; left: 6%; color: rgba(224, 242, 254, 0.9); animation-delay: 2.4s; font-size: 1rem; }
-    .twinkle:nth-child(4) { top: 62%; left: 92%; color: rgba(255, 255, 255, 0.8); animation-delay: 0.7s; font-size: 1.5rem; }
-    .twinkle:nth-child(5) { top: 82%; left: 10%; color: rgba(254, 243, 199, 0.9); animation-delay: 3.1s; font-size: 1.25rem; }
-    .twinkle:nth-child(6) { top: 24%; left: 48%; color: rgba(224, 242, 254, 0.8); animation-delay: 4s; font-size: 0.95rem; }
+    .twinkle:nth-child(2) { top: 14%; left: 88%; background: linear-gradient(135deg, #6ee7b7, #7dd3fc); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.45)); animation-delay: 1.2s; font-size: 1.4rem; }
+    .twinkle:nth-child(3) { top: 38%; left: 6%; background: linear-gradient(135deg, #fdba74, #f9a8d4); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(253, 186, 116, 0.45)); animation-delay: 2.4s; font-size: 1rem; }
+    .twinkle:nth-child(4) { top: 62%; left: 92%; background: linear-gradient(135deg, #c4b5fd, #7dd3fc); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(196, 181, 253, 0.45)); animation-delay: 0.7s; font-size: 1.5rem; }
+    .twinkle:nth-child(5) { top: 82%; left: 10%; background: linear-gradient(135deg, #fde68a, #fdba74); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.45)); animation-delay: 3.1s; font-size: 1.25rem; }
+    .twinkle:nth-child(6) { top: 24%; left: 48%; background: linear-gradient(135deg, #7dd3fc, #6ee7b7); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(110, 231, 183, 0.4)); animation-delay: 4s; font-size: 0.95rem; }
+    .twinkle:nth-child(7) { top: 48%; left: 82%; background: linear-gradient(135deg, #fde68a, #f9a8d4); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.5)); animation-delay: 1.8s; font-size: 1.3rem; }
+    .twinkle:nth-child(8) { top: 70%; left: 30%; background: linear-gradient(135deg, #f9a8d4, #7dd3fc); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(249, 168, 212, 0.4)); animation-delay: 2.9s; font-size: 0.8rem; }
 
     @keyframes floatTwinkle {
       0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
@@ -1121,6 +1129,8 @@
     <span class="twinkle">⋆</span>
     <span class="twinkle">✦</span>
     <span class="twinkle">✧</span>
+    <span class="twinkle">⋆</span>
+    <span class="twinkle">☾</span>
     <span class="twinkle">⋆</span>
   </div>
 
