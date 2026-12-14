@@ -118,6 +118,21 @@
     .two-col > section.card:nth-of-type(1) { --accent: #4fb286; --accent-soft: rgba(79, 178, 134, 0.13); }
     .two-col > section.card:nth-of-type(2) { --accent: #56b8e6; --accent-soft: rgba(86, 184, 230, 0.13); }
 
+    /* Ultra-faint section tints (Carey, Dec 14): each section card wears a
+       whisper of its own accent instead of plain glass white, and the item
+       cards inside sit nearly white with just a breath of the same color,
+       so they lift off the card instead of blending into the background */
+    section.card {
+      background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 9%, rgba(255, 255, 255, 0.9)), color-mix(in srgb, var(--accent) 5%, rgba(255, 255, 255, 0.8)));
+    }
+
+    section.card .task-item,
+    section.card .quick-win-item,
+    section.card .anchor-item,
+    section.card .care-chip:not(.done) {
+      background: color-mix(in srgb, var(--accent) 5%, rgba(255, 255, 255, 0.94));
+    }
+
     /* Header */
     header {
       display: flex;
@@ -155,6 +170,9 @@
          Bold + the stronger halo was her final pick (option 20, variant C);
          DM Serif ships one weight, so the bold is browser-thickened */
       font-weight: 700;
+      /* Glowing outline (Carey's Canva-style ask, Dec 14): a bright rim on
+         each letter plus the tight blurred copy behind it as the light bleed */
+      -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.95);
       position: relative;
       z-index: 0;
     }
@@ -177,21 +195,6 @@
       white-space: nowrap;
     }
 
-    /* Second, wider halo layer so the glow visibly radiates off the letters
-       (Carey: the single soft layer was too faint to stand out, Dec 14) */
-    .title-main::after {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
-      background: none;
-      filter: blur(11px);
-      opacity: 0.5;
-      pointer-events: none;
-      white-space: nowrap;
-    }
 
     .title-sub {
       font-size: clamp(1.22rem, 3vw, 1.95rem);
@@ -569,6 +572,8 @@
       background: linear-gradient(120deg, #ffd3ae 0%, #f98a9e 55%, #fb7e63 100%);
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(190, 80, 60, 0.25);
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(249, 138, 158, 0.38);
     }
 
     /* 1. Brain Dump */
@@ -913,7 +918,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: linear-gradient(120deg, rgba(220, 252, 231, 0.6), rgba(224, 242, 254, 0.6));
+      background: color-mix(in srgb, #5cb87f 6%, rgba(255, 255, 255, 0.95));
       border: 1px solid rgba(134, 239, 172, 0.55);
       border-radius: var(--radius-sm);
       padding: 8px 12px;
@@ -1362,7 +1367,7 @@
         <button type="button" class="btn-danger-soft mini-btn" id="clearAllWinsBtn">🗑️ Clear All</button>
       </div>
       <div class="helper-guide">
-        <strong>What to do here:</strong> Every task, daily anchor, self-care chip, and wheel spin you complete automatically lands here. Checked something off by accident? Tap <strong>↩️ Dump</strong> to undo it, or <strong>✕</strong> to remove an entry.
+        <strong>What to do here:</strong> Every task, daily anchor, self-care chip, and wheel spin you complete automatically lands here. Checked something off by accident? Tap <strong>↩️ Re-Dump</strong> to undo it, or <strong>✕</strong> to remove an entry.
       </div>
       <form class="dump-input-row" id="manualWinForm">
         <input type="text" id="manualWinInput" placeholder="Log something you already did (even brushing teeth counts!)..." autocomplete="off" />
