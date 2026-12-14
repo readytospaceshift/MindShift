@@ -162,8 +162,12 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      -webkit-text-stroke: 1px rgba(31, 90, 64, 0.6);
-      filter: drop-shadow(0 2px 12px rgba(70, 170, 140, 0.55));
+      /* No outline (Carey's pick from the options sheet, Dec 14): just a soft
+         white halo glow — the dark stroke read as cheap against the pastels.
+         Bold + the stronger halo was her final pick (option 20, variant C);
+         DM Serif ships one weight, so the bold is browser-thickened */
+      font-weight: 700;
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 1)) drop-shadow(0 2px 18px rgba(255, 255, 255, 0.75));
     }
 
     .title-sub {
