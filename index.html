@@ -35,12 +35,12 @@
     body {
       font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(60% 50% at 12% 8%, rgba(249, 168, 212, 0.6), rgba(249, 168, 212, 0) 70%),
-        radial-gradient(50% 42% at 88% 18%, rgba(125, 211, 252, 0.55), rgba(125, 211, 252, 0) 70%),
-        radial-gradient(55% 48% at 78% 88%, rgba(196, 181, 253, 0.55), rgba(196, 181, 253, 0) 70%),
-        radial-gradient(48% 42% at 18% 92%, rgba(134, 239, 172, 0.5), rgba(134, 239, 172, 0) 70%),
-        radial-gradient(40% 36% at 55% 45%, rgba(253, 230, 138, 0.45), rgba(253, 230, 138, 0) 70%),
-        linear-gradient(125deg, #f9c6de 0%, #ffd0a3 18%, #fce181 36%, #a9e7bc 52%, #a3d5fa 68%, #cdbcfb 84%, #f9c6de 100%);
+        radial-gradient(60% 50% at 12% 8%, rgba(249, 168, 212, 0.65), rgba(249, 168, 212, 0) 70%),
+        radial-gradient(50% 42% at 88% 18%, rgba(196, 181, 253, 0.6), rgba(196, 181, 253, 0) 70%),
+        radial-gradient(55% 48% at 78% 88%, rgba(125, 211, 252, 0.6), rgba(125, 211, 252, 0) 70%),
+        radial-gradient(48% 42% at 18% 92%, rgba(240, 171, 252, 0.55), rgba(240, 171, 252, 0) 70%),
+        radial-gradient(40% 36% at 55% 45%, rgba(165, 213, 250, 0.45), rgba(165, 213, 250, 0) 70%),
+        linear-gradient(125deg, #eec9f7 0%, #f9c6de 22%, #fbc2e0 40%, #bcd8fb 62%, #c4b5fd 82%, #eec9f7 100%);
       background-size: 300% 300%;
       animation: auroraFlow 26s ease-in-out infinite alternate;
       color: var(--ink);
@@ -69,9 +69,9 @@
 
     .twinkle {
       position: absolute;
-      color: rgba(255, 255, 255, 0.85);
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 14px rgba(249, 168, 212, 0.45);
-      font-size: 1.2rem;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 20px rgba(249, 168, 212, 0.75), 0 0 30px rgba(196, 181, 253, 0.5);
+      font-size: 1.45rem;
       animation: floatTwinkle 6s ease-in-out infinite;
       user-select: none;
     }
@@ -134,7 +134,7 @@
     }
 
     .title-main {
-      font-size: clamp(1.25rem, 3.1vw, 2.05rem);
+      font-size: clamp(1.7rem, 4.2vw, 2.7rem);
       background: var(--holo);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -143,7 +143,7 @@
     }
 
     .title-sub {
-      font-size: clamp(0.76rem, 1.88vw, 1.25rem);
+      font-size: clamp(0.88rem, 2.2vw, 1.45rem);
       color: #6f6156;
       font-weight: 500;
     }
@@ -163,9 +163,11 @@
     }
 
     .subtitle {
-      font-size: 0.95rem;
+      font-family: "DM Serif Display", "Nunito", serif;
+      font-style: italic;
+      font-size: 1.08rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 400;
     }
 
     .save-status-pill {
@@ -830,14 +832,14 @@
     /* Wheel slice colors: CSS overrides the JS-set fill presentation attributes,
        remapping the pastel slice palette into the shared spectrum order.
        Same 8 slices, same labels — only the rendered hues change. */
-    #wheelSvg path[fill="#f3e8ff"] { fill: #f0abfc; }
-    #wheelSvg path[fill="#fce7f3"] { fill: #f9a8d4; }
-    #wheelSvg path[fill="#e0f2fe"] { fill: #7dd3fc; }
-    #wheelSvg path[fill="#dcfce7"] { fill: #86efac; }
-    #wheelSvg path[fill="#fae8ff"] { fill: #fda4af; }
-    #wheelSvg path[fill="#ede9fe"] { fill: #c4b5fd; }
-    #wheelSvg path[fill="#ffe4e6"] { fill: #fdba74; }
-    #wheelSvg path[fill="#cffafe"] { fill: #fde68a; }
+    #wheelSvg path[fill="#f3e8ff"] { fill: #f5c6fa; }
+    #wheelSvg path[fill="#fce7f3"] { fill: #fbc2e0; }
+    #wheelSvg path[fill="#e0f2fe"] { fill: #a8dcf7; }
+    #wheelSvg path[fill="#dcfce7"] { fill: #b0efc6; }
+    #wheelSvg path[fill="#fae8ff"] { fill: #fec3cb; }
+    #wheelSvg path[fill="#ede9fe"] { fill: #d6c9fc; }
+    #wheelSvg path[fill="#ffe4e6"] { fill: #fecfa3; }
+    #wheelSvg path[fill="#cffafe"] { fill: #fbe9a7; }
     #wheelSvg path { stroke: rgba(255, 255, 255, 0.95); }
     #wheelSvg text { fill: #4a3f35; }
 
@@ -846,7 +848,7 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      background: var(--holo);
+      background: var(--holo-btn);
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(120, 60, 120, 0.3);
       font-weight: 400;
@@ -854,7 +856,7 @@
       font-size: 0.92rem;
       letter-spacing: 0.04em;
       border: 4px solid #ffffff;
-      box-shadow: 0 6px 18px rgba(217, 140, 200, 0.42);
+      box-shadow: 0 6px 18px rgba(217, 140, 200, 0.3);
       z-index: 5;
       cursor: pointer;
     }
@@ -1072,6 +1074,10 @@
       <div class="helper-guide">
         <strong>What to do here:</strong> Safely park non-urgent ideas here—they stay saved across tabs, browser restarts, and <em>Fresh Day Reset</em> until you focus them, send them back to Dump (<strong>🧠 Dump</strong>) to categorize, check them off, or delete them!
       </div>
+      <form class="dump-input-row" id="parkedForm">
+        <input type="text" id="parkedInput" placeholder="Type an idea to park it here..." autocomplete="off" />
+        <button type="submit" class="btn-soft">+ Park</button>
+      </form>
       <ul class="task-list" id="parkedList"></ul>
     </section>
 
@@ -1948,7 +1954,7 @@
     function renderParked() {
       const list = document.getElementById("parkedList");
       if (!state.parked.length) {
-        list.innerHTML = `<li class="empty-note">Nothing parked yet. Send non-urgent ideas here from your Brain Dump!</li>`;
+        list.innerHTML = `<li class="empty-note">Nothing parked yet. Type one above, or send non-urgent ideas here from your Brain Dump!</li>`;
         return;
       }
       list.innerHTML = state.parked.map((item, idx) => `
@@ -1967,6 +1973,17 @@
         </li>
       `).join("");
     }
+
+    document.getElementById("parkedForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("parkedInput");
+      const val = input.value.trim();
+      if (!val) return;
+      state.parked.push(val);
+      input.value = "";
+      saveState();
+      renderParked();
+    });
 
     document.getElementById("parkedList").addEventListener("click", e => {
       const btn = e.target.closest("button[data-paction]");
